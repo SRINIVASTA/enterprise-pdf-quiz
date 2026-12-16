@@ -5,7 +5,7 @@ from app.core.quiz_engine import filter_questions, grade_submission
 from app.services.db_service import log_student_result
 from app.services.storage_service import (
     list_available_quizzes,
-    load_allowed_rolls,
+    load_allowed_students,
     load_private_key,
     load_public_quiz,
 )
@@ -18,17 +18,28 @@ def render_student_portal():
         st.info("No active exams available right now. Please check back later.")
         return
 
-    # Step 1: Student Verification & Exam Setup
+    # Step 1: Student Selection & Exam Setup
     if not st.session_state.get("exam_started"):
         quiz_map = {title: qid for qid, title in quizzes}
         selected_title = st.selectbox("Select Exam", list(quiz_map.keys()))
         public_quiz = load_public_quiz(quiz_map[selected_title])
 
-        col1, col2 = st.columns(2)
-        with col1:
-            student_name = st.text_input("Full Name")
-        with col2:
-            student_id = st.text_input("Authorized Roll Number / Cadet ID")
+        allowed_students = load_allowed_students()
+        if not allowed_students:
+            st.warning("⚠️ No Roll Numbers have been added by the Admin yet. Please check back later.")
+            return
+
+        # Build searchable dropdown options: "NCC202601 — Ravi Kumar"
+        student_options = {
+            f"{roll} — {name}": (roll, name)
+            for roll, name in allowed_students.items()
+        }
+        selected_student_label = st.selectbox(
+            "Select Your Roll Number & Name (Type to search)",
+            options=list(student_options.keys()),
+            index=None,
+            placeholder="Choose or type your Roll Number / Name...",
+        )
 
         selected_sections = st.multiselect(
             "Select Sections / Topics",
@@ -58,26 +69,15 @@ def render_student_portal():
             value=True,
         )
 
-        if st.button("Verify Roll Number & Start Exam", type="primary"):
-            clean_name = student_name.strip()
-            clean_id = student_id.strip().upper()
-
-            if not clean_name or not clean_id:
-                st.warning("Please enter both your Full Name and Roll Number.")
+        if st.button("Start Exam", type="primary"):
+            if not selected_student_label:
+                st.warning("Please select your Roll Number & Name from the dropdown list.")
                 return
-
-            allowed_rolls = load_allowed_rolls()
-            if not allowed_rolls:
-                st.error("⚠️ No Roll Numbers have been authorized by the Admin yet.")
-                return
-
-            if clean_id not in allowed_rolls:
-                st.error(f"❌ Access Denied: Roll Number `{clean_id}` is not authorized by the Admin.")
-                return
-
             if not selected_sections:
                 st.warning("Please select at least one section.")
                 return
+
+            clean_id, clean_name = student_options[selected_student_label]
 
             exam_questions = filter_questions(
                 public_quiz.questions, selected_sections, num_questions, shuffle_q
@@ -115,9 +115,9 @@ def render_student_portal():
         end_idx = min(start_idx + page_size, total_q)
 
         st.warning(
-            f"⏳ Time Remaining: **{mins:02d}:{secs:02d}** | "
-            f"Roll No: **{st.session_state['student_id']}** | "
-            f"Showing **{start_idx + 1}–{end_idx}** of **{total_q}** | "
+            f"⏳ Time: **{mins:02d}:{secs:02d}** | "
+            f"Candidate: **{st.session_state['student_id']} — {st.session_state['student_name']}** | "
+            f"Questions **{start_idx + 1}–{end_idx}** of **{total_q}** | "
             f"Answered: **{len(st.session_state['user_answers'])}/{total_q}**"
         )
         st.progress(end_idx / total_q)
@@ -212,7 +212,8 @@ def render_student_portal():
     else:
         score, total, breakdown = st.session_state["final_score"]
         st.success(
-            f"🎉 Exam Submitted! Roll No **{st.session_state['student_id']}** scored **{score} / {total}** ({round((score/total)*100, 1)}%)"
+            f"🎉 Exam Submitted! **{st.session_state['student_id']} — {st.session_state['student_name']}** "
+            f"scored **{score} / {total}** ({round((score/total)*100, 1)}%)"
         )
 
         st.subheader("Question-by-Question Answer Review")
