@@ -60,7 +60,6 @@ def _gh_read_file(path: str) -> Optional[str]:
 
 @st.cache_data(ttl=60)
 def list_repo_pdfs() -> List[Dict[str, str]]:
-    """Finds all .pdf files already stored anywhere in the GitHub repository."""
     _, headers = _gh_config()
     url = _gh_url("git/trees/main?recursive=1")
     try:
@@ -77,7 +76,6 @@ def list_repo_pdfs() -> List[Dict[str, str]]:
         return []
 
 def fetch_repo_pdf_bytes(blob_sha: str) -> bytes:
-    """Downloads raw PDF bytes from GitHub using its blob SHA."""
     _, headers = _gh_config()
     url = _gh_url(f"git/blobs/{blob_sha}")
     res = requests.get(url, headers=headers, timeout=20)
@@ -85,23 +83,34 @@ def fetch_repo_pdf_bytes(blob_sha: str) -> bytes:
     encoded = res.json().get("content", "")
     return base64.b64decode(encoded)
 
-# --- Approved Student Roll Numbers ---
+# --- Approved Student Roll Numbers + Names ---
 
-def save_allowed_rolls(rolls: List[str]):
-    cleaned = sorted(list({r.strip().upper() for r in rolls if r.strip()}))
+def save_allowed_students(students_dict: Dict[str, str]):
+    """Saves a clean mapping of {ROLL_NUMBER: Full Name} to GitHub."""
+    cleaned = {
+        roll.strip().upper(): name.strip()
+        for roll, name in sorted(students_dict.items())
+        if roll.strip()
+    }
     _gh_write_file(
-        "data/config/allowed_rolls.json",
-        json.dumps({"allowed_rolls": cleaned}, indent=2),
-        "Update approved student roll numbers",
+        "data/config/allowed_students.json",
+        json.dumps({"students": cleaned}, indent=2),
+        "Update authorized student roll numbers and names",
     )
     st.cache_data.clear()
 
 @st.cache_data(ttl=30)
-def load_allowed_rolls() -> List[str]:
-    raw = _gh_read_file("data/config/allowed_rolls.json")
-    if not raw:
-        return []
-    return json.loads(raw).get("allowed_rolls", [])
+def load_allowed_students() -> Dict[str, str]:
+    """Loads {ROLL_NUMBER: Full Name} mapping from GitHub."""
+    raw = _gh_read_file("data/config/allowed_students.json")
+    if raw:
+        return json.loads(raw).get("students", {})
+
+    # Fallback if old allowed_rolls.json exists
+    old_raw = _gh_read_file("data/config/allowed_rolls.json")
+    if old_raw:
+        return {r: "Student" for r in json.loads(old_raw).get("allowed_rolls", [])}
+    return {}
 
 # --- Quiz Storage ---
 
