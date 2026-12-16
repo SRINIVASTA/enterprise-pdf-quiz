@@ -2,7 +2,7 @@ import base64
 import json
 import os
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 import requests
 import streamlit as st
 from app.core.schemas import (
@@ -83,33 +83,43 @@ def fetch_repo_pdf_bytes(blob_sha: str) -> bytes:
     encoded = res.json().get("content", "")
     return base64.b64decode(encoded)
 
-# --- Approved Student Roll Numbers + Names ---
+# --- Approved Student Roll Number (Password) -> Name & Assigned Exams ---
 
-def save_allowed_students(students_dict: Dict[str, str]):
-    """Saves a clean mapping of {ROLL_NUMBER: Full Name} to GitHub."""
-    cleaned = {
-        roll.strip().upper(): name.strip()
-        for roll, name in sorted(students_dict.items())
-        if roll.strip()
-    }
+def save_allowed_students(students_dict: Dict[str, Dict[str, Any]]):
+    """Saves {ROLL_NUMBER: {'name': Full Name, 'exams': ['Exam Title', ...]}} to GitHub."""
+    cleaned = {}
+    for roll, info in sorted(students_dict.items()):
+        clean_roll = roll.strip().upper()
+        if not clean_roll:
+            continue
+        cleaned[clean_roll] = {
+            "name": info.get("name", "Student").strip(),
+            "exams": [e.strip() for e in info.get("exams", ["ALL"]) if e.strip()],
+        }
+
     _gh_write_file(
         "data/config/allowed_students.json",
         json.dumps({"students": cleaned}, indent=2),
-        "Update authorized student roll numbers and names",
+        "Update student roll passwords and exam assignments",
     )
     st.cache_data.clear()
 
 @st.cache_data(ttl=30)
-def load_allowed_students() -> Dict[str, str]:
-    """Loads {ROLL_NUMBER: Full Name} mapping from GitHub."""
+def load_allowed_students() -> Dict[str, Dict[str, Any]]:
+    """Loads {ROLL_NUMBER: {'name': Full Name, 'exams': [...]}} from GitHub."""
     raw = _gh_read_file("data/config/allowed_students.json")
     if raw:
-        return json.loads(raw).get("students", {})
-
-    # Fallback if old allowed_rolls.json exists
-    old_raw = _gh_read_file("data/config/allowed_rolls.json")
-    if old_raw:
-        return {r: "Student" for r in json.loads(old_raw).get("allowed_rolls", [])}
+        data = json.loads(raw).get("students", {})
+        normalized = {}
+        for roll, val in data.items():
+            if isinstance(val, str):
+                normalized[roll] = {"name": val, "exams": ["ALL"]}
+            else:
+                normalized[roll] = {
+                    "name": val.get("name", "Student"),
+                    "exams": val.get("exams", ["ALL"]),
+                }
+        return normalized
     return {}
 
 # --- Quiz Storage ---
