@@ -7,8 +7,8 @@ from app.services.db_service import get_all_results
 from app.services.storage_service import (
     fetch_repo_pdf_bytes,
     list_repo_pdfs,
-    load_allowed_rolls,
-    save_allowed_rolls,
+    load_allowed_students,
+    save_allowed_students,
     save_parsed_quiz,
 )
 
@@ -27,7 +27,7 @@ def render_admin_portal():
 
     tab_publish, tab_students, tab_results = st.tabs([
         "📤 Publish Exam (Repo PDF / Upload)",
-        "👥 Manage Allowed Roll Numbers",
+        "👥 Manage Students (Roll No & Name)",
         "📊 Student Results",
     ])
 
@@ -103,24 +103,48 @@ def render_admin_portal():
                 del st.session_state["preview_items"]
                 st.success(f"Exam published permanently! Quiz ID: `{quiz_id}`.")
 
-    # --- TAB 2: MANAGE ALLOWED ROLL NUMBERS ---
+    # --- TAB 2: MANAGE ALLOWED STUDENTS (ROLL NO + NAME) ---
     with tab_students:
-        st.subheader("Authorized Student Roll Numbers")
-        st.caption("Only students whose Roll Number / Cadet ID is listed here will be allowed to take exams.")
+        st.subheader("Authorized Students (Roll Number & Full Name)")
+        st.caption("Format: Enter one student per line as `Roll Number, Full Name` (e.g., `NCC202601, Ravi Kumar`).")
 
-        current_rolls = load_allowed_rolls()
-        rolls_text = st.text_area(
-            "Enter Roll Numbers (one per line or separated by commas)",
-            value="\n".join(current_rolls),
+        current_students = load_allowed_students()
+        existing_lines = [f"{roll}, {name}" for roll, name in current_students.items()]
+
+        students_text = st.text_area(
+            "Student List (Roll Number, Full Name)",
+            value="\n".join(existing_lines),
             height=220,
-            placeholder="NCC202601\nNCC202602\nNSS202601",
+            placeholder="NCC202601, Ravi Kumar\nNCC202602, Ananya Sharma\nNSS202601, Karthik Reddy",
         )
 
-        if st.button("💾 Save Authorized Roll Numbers", type="primary"):
-            raw_list = rolls_text.replace(",", "\n").splitlines()
-            save_allowed_rolls(raw_list)
-            updated_rolls = load_allowed_rolls()
-            st.success(f"Saved {len(updated_rolls)} authorized Roll Numbers permanently!")
+        if st.button("💾 Save Student List", type="primary"):
+            parsed_students = {}
+            for line in students_text.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                if "," in line:
+                    roll, name = line.split(",", 1)
+                elif "-" in line:
+                    roll, name = line.split("-", 1)
+                else:
+                    roll, name = line, "Cadet / Student"
+                parsed_students[roll.strip().upper()] = name.strip()
+
+            save_allowed_students(parsed_students)
+            st.success(f"Saved {len(parsed_students)} authorized students permanently!")
+            st.rerun()
+
+        if current_students:
+            st.markdown("**Currently Authorized Students:**")
+            st.dataframe(
+                pd.DataFrame(
+                    [{"Roll Number": r, "Full Name": n} for r, n in current_students.items()]
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
 
     # --- TAB 3: STUDENT RESULTS ---
     with tab_results:
