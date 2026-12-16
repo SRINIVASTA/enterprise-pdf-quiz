@@ -6,6 +6,7 @@ from app.core.security import verify_admin_password
 from app.services.db_service import get_all_results
 from app.services.storage_service import (
     fetch_repo_pdf_bytes,
+    list_available_quizzes,
     list_repo_pdfs,
     load_allowed_students,
     save_allowed_students,
@@ -27,7 +28,7 @@ def render_admin_portal():
 
     tab_publish, tab_students, tab_results = st.tabs([
         "📤 Publish Exam (Repo PDF / Upload)",
-        "👥 Manage Students (Roll No & Name)",
+        "👥 Assign Students & Exams",
         "📊 Student Results",
     ])
 
@@ -64,7 +65,7 @@ def render_admin_portal():
                 pdf_bytes = uploaded_file.read()
                 default_title = uploaded_file.name.replace(".pdf", "").replace(".PDF", "")
 
-        quiz_title = st.text_input("Exam Title", value=default_title, placeholder="e.g., NCC & NSS 200 MCQs")
+        quiz_title = st.text_input("Exam Title", value=default_title, placeholder="e.g., NCC & NSS")
         time_limit = st.number_input("Time Limit (Minutes)", min_value=5, max_value=240, value=67)
 
         if pdf_bytes and quiz_title:
@@ -103,45 +104,56 @@ def render_admin_portal():
                 del st.session_state["preview_items"]
                 st.success(f"Exam published permanently! Quiz ID: `{quiz_id}`.")
 
-    # --- TAB 2: MANAGE ALLOWED STUDENTS (ROLL NO + NAME) ---
+    # --- TAB 2: ASSIGN ROLL NUMBERS (PASSWORDS) & EXAMS ---
     with tab_students:
-        st.subheader("Authorized Students (Roll Number & Full Name)")
-        st.caption("Format: Enter one student per line as `Roll Number, Full Name` (e.g., `NCC202601, Ravi Kumar`).")
-
-        current_students = load_allowed_students()
-        existing_lines = [f"{roll}, {name}" for roll, name in current_students.items()]
-
-        students_text = st.text_area(
-            "Student List (Roll Number, Full Name)",
-            value="\n".join(existing_lines),
-            height=220,
-            placeholder="NCC202601, Ravi Kumar\nNCC202602, Ananya Sharma\nNSS202601, Karthik Reddy",
+        st.subheader("Student Roll Numbers (Login Passwords) & Exam Access")
+        available_titles = [title for _, title in list_available_quizzes()]
+        st.info(f"**Published Exams Available to Assign:** {', '.join(available_titles) if available_titles else 'None yet'}")
+        st.caption(
+            "Enter one student per line as: `Roll Number, Full Name, Exam Title` "
+            "(use `ALL` as Exam Title to allow access to all exams)."
         )
 
-        if st.button("💾 Save Student List", type="primary"):
+        current_students = load_allowed_students()
+        existing_lines = [
+            f"{roll}, {info['name']}, {', '.join(info['exams'])}"
+            for roll, info in current_students.items()
+        ]
+
+        students_text = st.text_area(
+            "Roll Number (Password), Full Name, Assigned Exam",
+            value="\n".join(existing_lines),
+            height=220,
+            placeholder="NCC202601, Ravi Kumar, NCC & NSS\nNCC202602, Ananya Sharma, NCC & NSS\nNSS202601, Karthik Reddy, ALL",
+        )
+
+        if st.button("💾 Save Student Passwords & Assignments", type="primary"):
             parsed_students = {}
             for line in students_text.splitlines():
                 line = line.strip()
                 if not line:
                     continue
-                if "," in line:
-                    roll, name = line.split(",", 1)
-                elif "-" in line:
-                    roll, name = line.split("-", 1)
-                else:
-                    roll, name = line, "Cadet / Student"
-                parsed_students[roll.strip().upper()] = name.strip()
+                parts = [p.strip() for p in line.split(",")]
+                roll = parts[0].upper()
+                name = parts[1] if len(parts) >= 2 and parts[1] else "Student"
+                exams = [e for e in parts[2:] if e] if len(parts) >= 3 else ["ALL"]
+                parsed_students[roll] = {"name": name, "exams": exams}
 
             save_allowed_students(parsed_students)
-            st.success(f"Saved {len(parsed_students)} authorized students permanently!")
+            st.success(f"Saved {len(parsed_students)} student logins permanently!")
             st.rerun()
 
         if current_students:
-            st.markdown("**Currently Authorized Students:**")
+            st.markdown("**Active Student Roll Passwords & Assigned Exams:**")
             st.dataframe(
-                pd.DataFrame(
-                    [{"Roll Number": r, "Full Name": n} for r, n in current_students.items()]
-                ),
+                pd.DataFrame([
+                    {
+                        "Roll Number (Password)": r,
+                        "Full Name": info["name"],
+                        "Assigned Exam(s)": ", ".join(info["exams"]),
+                    }
+                    for r, info in current_students.items()
+                ]),
                 use_container_width=True,
                 hide_index=True,
             )
