@@ -1,56 +1,66 @@
+import re
 from typing import Dict, List
-from google import genai
-from google.genai import types
-from app.config import GEMINI_API_KEY, MODEL_NAME
-from app.core.schemas import ParsedQuestionItem, QuizExtractionBatch
-
-SYSTEM_PROMPT = """
-You are an expert exam digitization engine. Extract all multiple-choice questions from the provided PDF text chunk.
-
-Rules:
-1. Capture the exact 'question_number' as printed in the document.
-2. Identify the active 'section' or 'part' header (e.g., 'PART I - NCC', 'PART II - NSS'). Carry the section name forward if a page doesn't repeat the header.
-3. Extract clean 'question_text' without the options or answer line.
-4. Extract all 'options' cleanly (e.g., ['A) ...', 'B) ...', 'C) ...', 'D) ...']).
-5. Identify 'correct_option' and make sure it matches the EXACT string of the right choice in 'options'.
-6. Ignore incomplete questions at the very bottom of a chunk if their options or answer are cut off—they will be captured completely in the next overlapping chunk.
-"""
+from app.core.schemas import ParsedQuestionItem
 
 def parse_pdf_chunks(chunks: List[str], progress_callback=None) -> List[ParsedQuestionItem]:
-    if not GEMINI_API_KEY:
-        raise ValueError("GEMINI_API_KEY is missing. Please configure it in .streamlit/secrets.toml")
+    """
+    100% offline, zero-API universal regex parser.
+    Works with zero API keys on standard MCQ formats (1. / Q1., A) / (A) / a., Answer: / Ans:).
+    """
+    full_text = "\n".join(chunks)
+    full_text = re.sub(r"--- PAGE \d+ ---", "", full_text)
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
     deduplicated: Dict[int, ParsedQuestionItem] = {}
-    last_known_section = "General"
+    current_section = "General"
 
-    for idx, chunk in enumerate(chunks):
-        if progress_callback:
-            progress_callback(idx + 1, len(chunks))
+    section_pattern = re.compile(r"(PART\s+[IVX0-9]+\s*[-–—:]\s*[^\n]+)", re.IGNORECASE)
+    question_blocks = re.split(r"\n(?=(?:Q\.?\s*)?\d+[\.\)]\s+)", full_text)
 
-        prompt = f"Current active section from previous pages: {last_known_section}\n\nText Chunk:\n{chunk}"
+    total_blocks = len(question_blocks)
+    for idx, block in enumerate(question_blocks):
+        if progress_callback and idx % 10 == 0:
+            progress_callback(min(idx + 1, total_blocks), total_blocks)
 
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                response_schema=QuizExtractionBatch,
-                temperature=0.0,
-            ),
+        sec_match = section_pattern.search(block)
+        if sec_match:
+            current_section = sec_match.group(1).strip()
+
+        q_match = re.match(r"^(?:Q\.?\s*)?(\d+)[\.\)]\s+(.*?)(?=\n\s*(?:\(?[A-Da-d]\)?[\.\)]))", block, re.DOTALL)
+        if not q_match:
+            continue
+
+        q_num = int(q_match.group(1))
+        q_text = " ".join(q_match.group(2).split())
+
+        options = re.findall(
+            r"^\s*(\(?[A-Da-d]\)?[\.\)]\s*[^\n]+)",
+            block,
+            re.MULTILINE,
+        )
+        options = [opt.strip() for opt in options]
+
+        ans_match = re.search(
+            r"(?:Answer|Ans|Correct\s*Answer)\s*[:\-–]\s*\(?([A-Da-d])\)?[\.\)]?\s*([^\n]*)",
+            block,
+            re.IGNORECASE,
         )
 
-        batch = QuizExtractionBatch.model_validate_json(response.text)
+        if len(options) >= 2 and ans_match:
+            ans_letter = ans_match.group(1).upper()
+            matched_option = next(
+                (opt for opt in options if re.match(rf"^\(?{ans_letter}\)?[\.\)]", opt, re.IGNORECASE)),
+                options[0],
+            )
 
-        for item in batch.questions:
-            if item.section and item.section != "General":
-                last_known_section = item.section
-            elif last_known_section != "General":
-                item.section = last_known_section
+            deduplicated[q_num] = ParsedQuestionItem(
+                question_number=q_num,
+                section=current_section,
+                question_text=q_text,
+                options=options,
+                correct_option=matched_option,
+            )
 
-            # Only store complete questions; overwrite duplicates from page overlap
-            if len(item.options) >= 2 and item.correct_option:
-                deduplicated[item.question_number] = item
+    if progress_callback:
+        progress_callback(total_blocks, total_blocks)
 
     return sorted(deduplicated.values(), key=lambda q: q.question_number)
