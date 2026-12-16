@@ -1,5 +1,5 @@
+import math
 import time
-import pandas as pd
 import streamlit as st
 from app.core.quiz_engine import filter_questions, grade_submission
 from app.services.db_service import log_student_result
@@ -36,13 +36,22 @@ def render_student_portal():
         )
 
         max_q = len([q for q in public_quiz.questions if q.section in selected_sections])
-        num_questions = st.slider(
-            "Number of Questions",
-            min_value=1,
-            max_value=max(1, max_q),
-            value=min(25, max(1, max_q)),
-        )
-        shuffle_q = st.checkbox("Shuffle Question Order", value=True)
+        col3, col4 = st.columns(2)
+        with col3:
+            num_questions = st.slider(
+                "Total Questions in Exam",
+                min_value=1,
+                max_value=max(1, max_q),
+                value=max(1, max_q),  # Defaults to all 200 questions
+            )
+        with col4:
+            page_size = st.selectbox(
+                "Questions Per Page",
+                options=[5, 10, 20, 25, 50],
+                index=1,  # Defaults to 10 questions per page (1-10, 11-20, etc.)
+            )
+
+        shuffle_q = st.checkbox("Shuffle Question Order", value=False)
         instant_mode = st.checkbox(
             "Instant Practice Mode (Reveal answer immediately after selecting an option)",
             value=True,
@@ -62,6 +71,8 @@ def render_student_portal():
             st.session_state["exam_started"] = True
             st.session_state["exam_submitted"] = False
             st.session_state["instant_mode"] = instant_mode
+            st.session_state["page_size"] = page_size
+            st.session_state["current_page"] = 1
             st.session_state["quiz_id"] = public_quiz.quiz_id
             st.session_state["quiz_title"] = public_quiz.title
             st.session_state["student_name"] = student_name.strip()
@@ -73,29 +84,42 @@ def render_student_portal():
             st.rerun()
         return
 
-    # Step 2: Active Exam Interface
+    # Step 2: Active Paginated Exam Interface
     questions = st.session_state["exam_questions"]
+    total_q = len(questions)
+    page_size = st.session_state.get("page_size", 10)
+    total_pages = max(1, math.ceil(total_q / page_size))
+    current_page = min(st.session_state.get("current_page", 1), total_pages)
+
     elapsed = int(time.time() - st.session_state["start_time"])
     remaining = max(0, st.session_state["time_limit_sec"] - elapsed)
     instant_mode = st.session_state.get("instant_mode", True)
 
     if not st.session_state.get("exam_submitted"):
         mins, secs = divmod(remaining, 60)
-        st.warning(
-            f"⏳ Time Remaining: **{mins:02d}:{secs:02d}** | Candidate: **{st.session_state['student_name']}**"
-        )
+        start_idx = (current_page - 1) * page_size
+        end_idx = min(start_idx + page_size, total_q)
 
-        # Load private key on server ONLY when needed to check a locked-in answer
+        # Header Status Bar
+        st.warning(
+            f"⏳ Time Remaining: **{mins:02d}:{secs:02d}** | "
+            f"Showing Questions **{start_idx + 1} to {end_idx}** of **{total_q}** | "
+            f"Answered: **{len(st.session_state['user_answers'])}/{total_q}**"
+        )
+        st.progress(end_idx / total_q)
+
         private_key = load_private_key(st.session_state["quiz_id"]) if instant_mode else None
 
-        for idx, q in enumerate(questions, start=1):
-            st.markdown(f"**Q{idx}. [{q.section}] {q.question_text}**")
+        # Render ONLY the current page's slice of questions (e.g., 1-10, 11-20)
+        for idx in range(start_idx, end_idx):
+            q = questions[idx]
+            display_num = idx + 1
+            st.markdown(f"**Q{display_num}. [{q.section}] {q.question_text}**")
             already_chosen = st.session_state["user_answers"].get(q.question_number)
 
-            # If in Instant Mode and student already picked an option, lock it and reveal answer
             if instant_mode and already_chosen is not None:
                 st.radio(
-                    f"Q{idx} options",
+                    f"Q{display_num} options",
                     options=q.options,
                     index=q.options.index(already_chosen),
                     key=f"locked_{q.question_number}",
@@ -109,7 +133,7 @@ def render_student_portal():
                     st.error(f"❌ **Incorrect.** You selected `{already_chosen}` | **Correct Answer: {correct_ans}**")
             else:
                 choice = st.radio(
-                    f"Select option for Q{idx}",
+                    f"Select option for Q{display_num}",
                     options=q.options,
                     index=q.options.index(already_chosen) if already_chosen in q.options else None,
                     key=f"radio_{q.question_number}",
@@ -122,7 +146,41 @@ def render_student_portal():
 
             st.divider()
 
-        if st.button("Finish & Submit Final Score", type="primary") or remaining == 0:
+        # Bottom Navigation Bar (Previous | Page Indicator | Next / Submit)
+        nav_col1, nav_col2, nav_col3 = st.columns([1, 2, 1])
+
+        with nav_col1:
+            if current_page > 1:
+                if st.button("⬅️ Previous", use_container_width=True):
+                    st.session_state["current_page"] = current_page - 1
+                    st.rerun()
+
+        with nav_col2:
+            st.markdown(
+                f"<div style='text-align: center; padding-top: 8px;'>"
+                f"Page <b>{current_page}</b> of <b>{total_pages}</b> "
+                f"(Questions {start_idx + 1}–{end_idx})"
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+
+        with nav_col3:
+            if current_page < total_pages:
+                next_start = end_idx + 1
+                next_end = min(end_idx + page_size, total_q)
+                if st.button(f"Next ({next_start}–{next_end}) ➡️", type="primary", use_container_width=True):
+                    st.session_state["current_page"] = current_page + 1
+                    st.rerun()
+            else:
+                if st.button("✅ Finish & Submit Exam", type="primary", use_container_width=True):
+                    st.session_state["force_submit"] = True
+
+        # Allow early submission from any page as well
+        if current_page < total_pages:
+            if st.button("Submit Exam Early", type="secondary"):
+                st.session_state["force_submit"] = True
+
+        if st.session_state.get("force_submit") or remaining == 0:
             private_key = load_private_key(st.session_state["quiz_id"])
             score, total, breakdown = grade_submission(
                 st.session_state["user_answers"], private_key, questions
@@ -135,6 +193,7 @@ def render_student_portal():
                 total,
             )
             st.session_state["exam_submitted"] = True
+            st.session_state["force_submit"] = False
             st.session_state["final_score"] = (score, total, breakdown)
             st.rerun()
 
@@ -156,6 +215,14 @@ def render_student_portal():
             st.divider()
 
         if st.button("Take Another Test"):
-            for key in ["exam_started", "exam_submitted", "exam_questions", "final_score", "user_answers"]:
+            for key in [
+                "exam_started",
+                "exam_submitted",
+                "exam_questions",
+                "final_score",
+                "user_answers",
+                "current_page",
+                "force_submit",
+            ]:
                 st.session_state.pop(key, None)
             st.rerun()
