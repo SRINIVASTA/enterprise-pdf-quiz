@@ -4,7 +4,14 @@ from app.core.llm_parser import parse_pdf_chunks
 from app.core.pdf_extractor import extract_overlapping_chunks
 from app.core.security import verify_admin_password
 from app.services.db_service import get_all_results
+from app.services.github_traffic_service import fetch_github_traffic
 from app.services.storage_service import save_parsed_quiz
+from src.ui_components import (
+    render_kpi_header,
+    render_styled_audit_table,
+    render_traffic_charts,
+)
+
 
 def render_admin_portal():
     st.header("🔐 Admin Portal — PDF Exam Generator")
@@ -19,15 +26,19 @@ def render_admin_portal():
                 st.error("Invalid password.")
         return
 
-    tab_upload, tab_results = st.tabs(["📤 Upload & Publish PDF", "📊 Student Results"])
+    tab_upload, tab_results, tab_traffic = st.tabs([
+        "📤 Upload & Publish PDF",
+        "📊 Student Results",
+        "📈 GitHub Repo Traffic",
+    ])
 
     with tab_upload:
         uploaded_file = st.file_uploader("Upload Question Bank PDF (Any Format)", type=["pdf"])
         quiz_title = st.text_input("Exam Title", placeholder="e.g., NCC & NSS Mock Test 2026")
-        time_limit = st.number_input("Time Limit (Minutes)", min_value=5, max_value=240, value=30)
+        time_limit = st.number_input("Time Limit (Minutes)", min_value=5, max_value=240, value=67)
 
         if uploaded_file and quiz_title:
-            if st.button("Extract & Parse Questions with AI", type="primary"):
+            if st.button("Extract & Parse Questions", type="primary"):
                 progress_bar = st.progress(0, text="Reading PDF pages...")
                 chunks = extract_overlapping_chunks(uploaded_file.read())
 
@@ -72,3 +83,28 @@ def render_admin_portal():
                 file_name="gradebook_results.csv",
                 mime="text/csv",
             )
+
+    with tab_traffic:
+        gh_token = st.secrets.get("GITHUB_TOKEN", "")
+        col1, col2 = st.columns(2)
+        with col1:
+            gh_owner = st.text_input("GitHub Username / Owner", value="SRINIVASTA")
+        with col2:
+            gh_repos = st.text_input("Repositories (comma-separated)", value="enterprise-pdf-quiz")
+
+        if not gh_token:
+            gh_token = st.text_input("GitHub Personal Access Token (repo scope)", type="password")
+
+        if st.button("Load Traffic Analytics", type="primary"):
+            if not gh_token:
+                st.warning("Please provide a GitHub token to fetch traffic metrics.")
+            else:
+                traffic_df = fetch_github_traffic(gh_token, gh_owner, gh_repos.split(","))
+                if traffic_df.empty:
+                    st.info("No traffic data returned. Check your token permissions or repository names.")
+                else:
+                    render_kpi_header(traffic_df)
+                    st.divider()
+                    render_traffic_charts(traffic_df)
+                    st.divider()
+                    render_styled_audit_table(traffic_df)
