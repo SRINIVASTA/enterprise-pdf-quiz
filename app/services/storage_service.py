@@ -12,18 +12,25 @@ from app.core.schemas import (
     PublicQuiz,
 )
 
+GITHUB_API_HOST = "https://github.com"
+
 def _gh_config():
     token = st.secrets.get("GITHUB_TOKEN") or os.getenv("GITHUB_TOKEN", "")
     repo = st.secrets.get("GITHUB_REPO") or os.getenv("GITHUB_REPO", "SRINIVASTA/enterprise-pdf-quiz")
     headers = {
-        "Authorization": f"Bearer {token}",
+        "Authorization": f"Bearer {token.strip()}",
         "Accept": "application/vnd.github+json",
     }
     return repo.strip(), headers
 
+def _gh_contents_url(path: str) -> str:
+    repo, _ = _gh_config()
+    clean_path = path.strip("/")
+    return f"https://{GITHUB_API_HOST}/repos/{repo}/contents/{clean_path}"
+
 def _gh_write_file(path: str, content_str: str, message: str):
-    repo, headers = _gh_config()
-    url = f"https://github.com{repo}/contents/{path}"
+    _, headers = _gh_config()
+    url = _gh_contents_url(path)
     get_res = requests.get(url, headers=headers, timeout=10)
     sha = get_res.json().get("sha") if get_res.status_code == 200 else None
 
@@ -38,8 +45,8 @@ def _gh_write_file(path: str, content_str: str, message: str):
     res.raise_for_status()
 
 def _gh_read_file(path: str) -> Optional[str]:
-    repo, headers = _gh_config()
-    url = f"https://github.com{repo}/contents/{path}"
+    _, headers = _gh_config()
+    url = _gh_contents_url(path)
     res = requests.get(url, headers=headers, timeout=10)
     if res.status_code != 200:
         return None
@@ -91,9 +98,13 @@ def save_parsed_quiz(title: str, time_limit_minutes: int, parsed_items: List[Par
 
 @st.cache_data(ttl=60)
 def list_available_quizzes() -> List[Tuple[str, str]]:
-    repo, headers = _gh_config()
-    url = f"https://github.com{repo}/contents/data/quizzes"
-    res = requests.get(url, headers=headers, timeout=10)
+    _, headers = _gh_config()
+    url = _gh_contents_url("data/quizzes")
+    try:
+        res = requests.get(url, headers=headers, timeout=10)
+    except Exception:
+        return []
+
     if res.status_code != 200:
         return []
 
