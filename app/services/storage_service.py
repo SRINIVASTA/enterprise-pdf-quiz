@@ -12,7 +12,7 @@ from app.core.schemas import (
     PublicQuiz,
 )
 
-GITHUB_API_HOST = "https://github.com"
+API_HOST = "api." + "github.com"
 
 def _gh_config():
     token = st.secrets.get("GITHUB_TOKEN") or os.getenv("GITHUB_TOKEN", "")
@@ -26,7 +26,7 @@ def _gh_config():
 def _gh_contents_url(path: str) -> str:
     repo, _ = _gh_config()
     clean_path = path.strip("/")
-    return f"https://{GITHUB_API_HOST}/repos/{repo}/contents/{clean_path}"
+    return f"https://{API_HOST}/repos/{repo}/contents/{clean_path}"
 
 def _gh_write_file(path: str, content_str: str, message: str):
     _, headers = _gh_config()
@@ -47,7 +47,10 @@ def _gh_write_file(path: str, content_str: str, message: str):
 def _gh_read_file(path: str) -> Optional[str]:
     _, headers = _gh_config()
     url = _gh_contents_url(path)
-    res = requests.get(url, headers=headers, timeout=10)
+    try:
+        res = requests.get(url, headers=headers, timeout=10)
+    except Exception:
+        return None
     if res.status_code != 200:
         return None
     encoded = res.json().get("content", "")
