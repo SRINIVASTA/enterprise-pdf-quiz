@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+# Add the root repo directory (/mount/src/enterprise-pdf-quiz) to Python's path
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 import streamlit as st
 from app.ui.admin_portal import render_admin_portal
 from app.ui.student_portal import render_student_portal
