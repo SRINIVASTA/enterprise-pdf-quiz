@@ -4,9 +4,35 @@ import streamlit as st
 def inject_app_css() -> None:
     css = """
     <style>
+    html, body, [data-testid="stAppViewContainer"], .main {
+        scroll-behavior: smooth !important;
+        overflow-y: auto !important;
+    }
     .stApp {
         background-color: #0b0f19;
         color: #f8fafc;
+    }
+    /* Custom Vertical Scrollbar (Chrome, Edge, Safari) */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #060911;
+        border-left: 1px solid #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #00e5ff 0%, #1e40af 100%);
+        border-radius: 6px;
+        border: 2px solid #060911;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #38bdf8;
+    }
+    /* Custom Vertical Scrollbar (Firefox) */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #00e5ff #060911;
     }
     header[data-testid="stHeader"] {
         background: transparent !important;
@@ -22,7 +48,7 @@ def inject_app_css() -> None:
     }
     .block-container {
         padding-top: clamp(1rem, 2.5vh, 2rem) !important;
-        padding-bottom: clamp(4.2rem, 8vh, 5.5rem) !important;
+        padding-bottom: clamp(4.8rem, 9vh, 6rem) !important;
         padding-left: clamp(0.75rem, 2.5vw, 2.5rem) !important;
         padding-right: clamp(0.75rem, 2.5vw, 2.5rem) !important;
         max-width: 1400px !important;
@@ -39,6 +65,32 @@ def inject_app_css() -> None:
     div.stButton > button:active, div.stDownloadButton > button:active {
         transform: scale(0.98) !important;
     }
+    /* Floating Quick Vertical Scroll Button */
+    .scroll-top-btn {
+        position: fixed;
+        right: 22px;
+        bottom: 68px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: #0f172a;
+        border: 1.5px solid #00e5ff;
+        color: #00e5ff !important;
+        font-size: 1.15rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        z-index: 100000;
+        box-shadow: 0 4px 14px rgba(0, 229, 255, 0.25);
+        transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .scroll-top-btn:hover {
+        background-color: #00e5ff;
+        color: #060911 !important;
+        transform: translateY(-3px);
+    }
     @media (max-width: 640px) {
         .brand-footer {
             font-size: 0.72rem !important;
@@ -46,6 +98,12 @@ def inject_app_css() -> None:
         }
         .footer-disclaimer {
             font-size: 0.65rem !important;
+        }
+        .scroll-top-btn {
+            right: 14px;
+            bottom: 62px;
+            width: 36px;
+            height: 36px;
         }
     }
     @media (min-width: 641px) {
@@ -92,18 +150,20 @@ def inject_app_css() -> None:
         margin-top: 2px;
     }
     </style>
+    <div id="top-anchor"></div>
     """
     st.markdown(css, unsafe_allow_html=True)
 
 
 def render_brand_footer() -> None:
     footer_html = """
+    <a href="#top-anchor" class="scroll-top-btn" title="Scroll to Top">▲</a>
     <div class="brand-footer">
         <span>🎓 <strong>Enterprise PDF Assessment &amp; Exam Portal</strong> • Built by <strong>T A Srinivas (Srinivasta)</strong> • Tanakala AI Solutions</span>
         <span class="footer-separator">|</span>
-        <a href="https://www.linkedin.com/in/srinivas-t-a-557637119/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span class="footer-separator">•</span>
-        <a href="https://srinivasta.github.io" target="_blank" rel="noopener noreferrer">Website</a>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer">Website</a>
         <span class="footer-separator">•</span>
         <a href="mailto:tasrinivass@gmail.com">Email</a>
         <span class="footer-disclaimer">🔐 Zero-Exposure Server-Side Answer Isolation &amp; Role-Based Examination Engine</span>
