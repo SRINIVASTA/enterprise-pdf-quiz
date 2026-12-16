@@ -19,7 +19,7 @@ def _gh_config():
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
     }
-    return repo, headers
+    return repo.strip(), headers
 
 def _gh_write_file(path: str, content_str: str, message: str):
     repo, headers = _gh_config()
@@ -86,6 +86,7 @@ def save_parsed_quiz(title: str, time_limit_minutes: int, parsed_items: List[Par
         private_payload.model_dump_json(indent=2),
         f"Store private answer key: {title}",
     )
+    st.cache_data.clear()
     return quiz_id
 
 @st.cache_data(ttl=60)
