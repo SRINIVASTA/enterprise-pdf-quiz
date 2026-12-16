@@ -5,6 +5,7 @@ from app.core.quiz_engine import filter_questions, grade_submission
 from app.services.db_service import log_student_result
 from app.services.storage_service import (
     list_available_quizzes,
+    load_allowed_rolls,
     load_private_key,
     load_public_quiz,
 )
@@ -17,7 +18,7 @@ def render_student_portal():
         st.info("No active exams available right now. Please check back later.")
         return
 
-    # Step 1: Exam Setup & Registration
+    # Step 1: Student Verification & Exam Setup
     if not st.session_state.get("exam_started"):
         quiz_map = {title: qid for qid, title in quizzes}
         selected_title = st.selectbox("Select Exam", list(quiz_map.keys()))
@@ -27,7 +28,7 @@ def render_student_portal():
         with col1:
             student_name = st.text_input("Full Name")
         with col2:
-            student_id = st.text_input("Roll Number / Cadet ID")
+            student_id = st.text_input("Authorized Roll Number / Cadet ID")
 
         selected_sections = st.multiselect(
             "Select Sections / Topics",
@@ -42,13 +43,13 @@ def render_student_portal():
                 "Total Questions in Exam",
                 min_value=1,
                 max_value=max(1, max_q),
-                value=max(1, max_q),  # Defaults to all 200 questions
+                value=max(1, max_q),
             )
         with col4:
             page_size = st.selectbox(
                 "Questions Per Page",
                 options=[5, 10, 20, 25, 50],
-                index=1,  # Defaults to 10 questions per page (1-10, 11-20, etc.)
+                index=1,
             )
 
         shuffle_q = st.checkbox("Shuffle Question Order", value=False)
@@ -57,10 +58,23 @@ def render_student_portal():
             value=True,
         )
 
-        if st.button("Start Exam", type="primary"):
-            if not student_name.strip() or not student_id.strip():
-                st.warning("Please enter your Name and Roll Number before starting.")
+        if st.button("Verify Roll Number & Start Exam", type="primary"):
+            clean_name = student_name.strip()
+            clean_id = student_id.strip().upper()
+
+            if not clean_name or not clean_id:
+                st.warning("Please enter both your Full Name and Roll Number.")
                 return
+
+            allowed_rolls = load_allowed_rolls()
+            if not allowed_rolls:
+                st.error("⚠️ No Roll Numbers have been authorized by the Admin yet.")
+                return
+
+            if clean_id not in allowed_rolls:
+                st.error(f"❌ Access Denied: Roll Number `{clean_id}` is not authorized by the Admin.")
+                return
+
             if not selected_sections:
                 st.warning("Please select at least one section.")
                 return
@@ -75,8 +89,8 @@ def render_student_portal():
             st.session_state["current_page"] = 1
             st.session_state["quiz_id"] = public_quiz.quiz_id
             st.session_state["quiz_title"] = public_quiz.title
-            st.session_state["student_name"] = student_name.strip()
-            st.session_state["student_id"] = student_id.strip()
+            st.session_state["student_name"] = clean_name
+            st.session_state["student_id"] = clean_id
             st.session_state["exam_questions"] = exam_questions
             st.session_state["user_answers"] = {}
             st.session_state["start_time"] = time.time()
@@ -100,17 +114,16 @@ def render_student_portal():
         start_idx = (current_page - 1) * page_size
         end_idx = min(start_idx + page_size, total_q)
 
-        # Header Status Bar
         st.warning(
             f"⏳ Time Remaining: **{mins:02d}:{secs:02d}** | "
-            f"Showing Questions **{start_idx + 1} to {end_idx}** of **{total_q}** | "
+            f"Roll No: **{st.session_state['student_id']}** | "
+            f"Showing **{start_idx + 1}–{end_idx}** of **{total_q}** | "
             f"Answered: **{len(st.session_state['user_answers'])}/{total_q}**"
         )
         st.progress(end_idx / total_q)
 
         private_key = load_private_key(st.session_state["quiz_id"]) if instant_mode else None
 
-        # Render ONLY the current page's slice of questions (e.g., 1-10, 11-20)
         for idx in range(start_idx, end_idx):
             q = questions[idx]
             display_num = idx + 1
@@ -146,7 +159,6 @@ def render_student_portal():
 
             st.divider()
 
-        # Bottom Navigation Bar (Previous | Page Indicator | Next / Submit)
         nav_col1, nav_col2, nav_col3 = st.columns([1, 2, 1])
 
         with nav_col1:
@@ -175,7 +187,6 @@ def render_student_portal():
                 if st.button("✅ Finish & Submit Exam", type="primary", use_container_width=True):
                     st.session_state["force_submit"] = True
 
-        # Allow early submission from any page as well
         if current_page < total_pages:
             if st.button("Submit Exam Early", type="secondary"):
                 st.session_state["force_submit"] = True
@@ -201,7 +212,7 @@ def render_student_portal():
     else:
         score, total, breakdown = st.session_state["final_score"]
         st.success(
-            f"🎉 Exam Submitted! You scored **{score} / {total}** ({round((score/total)*100, 1)}%)"
+            f"🎉 Exam Submitted! Roll No **{st.session_state['student_id']}** scored **{score} / {total}** ({round((score/total)*100, 1)}%)"
         )
 
         st.subheader("Question-by-Question Answer Review")
@@ -214,7 +225,7 @@ def render_student_portal():
                 st.error(f"❌ Incorrect. Correct Answer: **{item['Correct Answer']}**")
             st.divider()
 
-        if st.button("Take Another Test"):
+        if st.button("Exit Exam"):
             for key in [
                 "exam_started",
                 "exam_submitted",
