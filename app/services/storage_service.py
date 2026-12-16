@@ -1,7 +1,10 @@
+import base64
 import json
+import os
 import re
 from typing import List, Optional, Tuple
-from app.config import QUIZZES_DIR
+import requests
+import streamlit as st
 from app.core.schemas import (
     ParsedQuestionItem,
     PrivateAnswerKey,
@@ -9,19 +12,44 @@ from app.core.schemas import (
     PublicQuiz,
 )
 
+def _gh_config():
+    token = st.secrets.get("GITHUB_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    repo = st.secrets.get("GITHUB_REPO") or os.getenv("GITHUB_REPO", "SRINIVASTA/enterprise-pdf-quiz")
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+    }
+    return repo, headers
+
+def _gh_write_file(path: str, content_str: str, message: str):
+    repo, headers = _gh_config()
+    url = f"https://github.com{repo}/contents/{path}"
+    get_res = requests.get(url, headers=headers, timeout=10)
+    sha = get_res.json().get("sha") if get_res.status_code == 200 else None
+
+    payload = {
+        "message": message,
+        "content": base64.b64encode(content_str.encode("utf-8")).decode("utf-8"),
+    }
+    if sha:
+        payload["sha"] = sha
+
+    res = requests.put(url, headers=headers, json=payload, timeout=15)
+    res.raise_for_status()
+
+def _gh_read_file(path: str) -> Optional[str]:
+    repo, headers = _gh_config()
+    url = f"https://github.com{repo}/contents/{path}"
+    res = requests.get(url, headers=headers, timeout=10)
+    if res.status_code != 200:
+        return None
+    encoded = res.json().get("content", "")
+    return base64.b64decode(encoded).decode("utf-8")
+
 def slugify(text: str) -> str:
     return re.sub(r"[^a-zA-Z0-9_-]+", "_", text.strip()).lower()
 
-def save_parsed_quiz(
-    title: str,
-    time_limit_minutes: int,
-    parsed_items: List[ParsedQuestionItem],
-) -> str:
-    """
-    Splits parsed items into TWO separate JSON files:
-    1. *_public.json (Safe to load in student UI; contains ZERO answers)
-    2. *_private.json (Stays strictly on the server for grading)
-    """
+def save_parsed_quiz(title: str, time_limit_minutes: int, parsed_items: List[ParsedQuestionItem]) -> str:
     quiz_id = slugify(title)
     sections = sorted(list({item.section for item in parsed_items}))
 
@@ -48,29 +76,41 @@ def save_parsed_quiz(
         answers={item.question_number: item.correct_option for item in parsed_items},
     )
 
-    public_path = QUIZZES_DIR / f"{quiz_id}_public.json"
-    private_path = QUIZZES_DIR / f"{quiz_id}_private.json"
-
-    public_path.write_text(public_payload.model_dump_json(indent=2), encoding="utf-8")
-    private_path.write_text(private_payload.model_dump_json(indent=2), encoding="utf-8")
-
+    _gh_write_file(
+        f"data/quizzes/{quiz_id}_public.json",
+        public_payload.model_dump_json(indent=2),
+        f"Publish public quiz: {title}",
+    )
+    _gh_write_file(
+        f"data/quizzes/{quiz_id}_private.json",
+        private_payload.model_dump_json(indent=2),
+        f"Store private answer key: {title}",
+    )
     return quiz_id
 
+@st.cache_data(ttl=60)
 def list_available_quizzes() -> List[Tuple[str, str]]:
+    repo, headers = _gh_config()
+    url = f"https://github.com{repo}/contents/data/quizzes"
+    res = requests.get(url, headers=headers, timeout=10)
+    if res.status_code != 200:
+        return []
+
     quizzes = []
-    for path in sorted(QUIZZES_DIR.glob("*_public.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        quizzes.append((data["quiz_id"], data["title"]))
+    for item in res.json():
+        if item["name"].endswith("_public.json"):
+            raw = _gh_read_file(item["path"])
+            if raw:
+                data = json.loads(raw)
+                quizzes.append((data["quiz_id"], data["title"]))
     return quizzes
 
+@st.cache_data(ttl=60)
 def load_public_quiz(quiz_id: str) -> Optional[PublicQuiz]:
-    path = QUIZZES_DIR / f"{quiz_id}_public.json"
-    if not path.exists():
-        return None
-    return PublicQuiz.model_validate_json(path.read_text(encoding="utf-8"))
+    raw = _gh_read_file(f"data/quizzes/{quiz_id}_public.json")
+    return PublicQuiz.model_validate_json(raw) if raw else None
 
+@st.cache_data(ttl=60)
 def load_private_key(quiz_id: str) -> Optional[PrivateAnswerKey]:
-    path = QUIZZES_DIR / f"{quiz_id}_private.json"
-    if not path.exists():
-        return None
-    return PrivateAnswerKey.model_validate_json(path.read_text(encoding="utf-8"))
+    raw = _gh_read_file(f"data/quizzes/{quiz_id}_private.json")
+    return PrivateAnswerKey.model_validate_json(raw) if raw else None
