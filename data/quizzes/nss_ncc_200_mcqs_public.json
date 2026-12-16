@@ -1,0 +1,2211 @@
+{
+  "quiz_id": "nss_ncc_200_mcqs",
+  "title": "NSS,NCC 200 MCQS",
+  "time_limit_minutes": 67,
+  "sections": [
+    "PART I – NATIONAL CADET CORPS (NCC)",
+    "PART II – NATIONAL SERVICE SCHEME (NSS)"
+  ],
+  "questions": [
+    {
+      "question_number": 1,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of NCC?",
+      "options": [
+        "A) National Civil Corps",
+        "B) National Cadet Corps",
+        "C) National Community Corps",
+        "D) National Cultural Corps"
+      ]
+    },
+    {
+      "question_number": 2,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "In which year was NCC established in India?",
+      "options": [
+        "A) 1947",
+        "B) 1948",
+        "C) 1950",
+        "D) 1952"
+      ]
+    },
+    {
+      "question_number": 3,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which act established the NCC?",
+      "options": [
+        "A) NCC Act, 1947",
+        "B) NCC Act, 1948",
+        "C) Defence Act, 1950",
+        "D) National Security Act, 1949"
+      ]
+    },
+    {
+      "question_number": 4,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the motto of NCC?",
+      "options": [
+        "A) Service Before Self",
+        "B) Unity and Discipline",
+        "C) Duty and Honour",
+        "D) Unity and Service"
+      ]
+    },
+    {
+      "question_number": 5,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Where is the NCC headquarters located?",
+      "options": [
+        "A) Mumbai",
+        "B) Chennai",
+        "C) New Delhi",
+        "D) Hyderabad"
+      ]
+    },
+    {
+      "question_number": 6,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which ministry controls NCC in India?",
+      "options": [
+        "A) Ministry of Home Affairs",
+        "B) Ministry of Education",
+        "C) Ministry of Defence",
+        "D) Ministry of Youth Affairs and Sports"
+      ]
+    },
+    {
+      "question_number": 7,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Who is the head of the NCC organization?",
+      "options": [
+        "A) Chief of Army Staff",
+        "B) Director General NCC",
+        "C) Defence Secretary",
+        "D) Home Secretary"
+      ]
+    },
+    {
+      "question_number": 8,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which three wings are included in NCC?",
+      "options": [
+        "A) Army, Navy and Air Force",
+        "B) Army, Police and Navy",
+        "C) Navy, Coast Guard and Police",
+        "D) Army, Air Force and Police"
+      ]
+    },
+    {
+      "question_number": 9,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "When is NCC Day celebrated in India?",
+      "options": [
+        "A) First Sunday of November",
+        "B) Second Sunday of November",
+        "C) Fourth Sunday of November",
+        "D) 26 January"
+      ]
+    },
+    {
+      "question_number": 10,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the main objective of NCC?",
+      "options": [
+        "A) Political awareness",
+        "B) Character building and leadership development",
+        "C) Commercial training",
+        "D) Sports competition only"
+      ]
+    },
+    {
+      "question_number": 11,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is the NCC song?",
+      "options": [
+        "A) Vande Mataram",
+        "B) Jana Gana Mana",
+        "C) Hum Sab Bharatiya Hain",
+        "D) Sare Jahan Se Achha"
+      ]
+    },
+    {
+      "question_number": 12,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "NCC was initially established to develop which quality among students?",
+      "options": [
+        "A) Business skills",
+        "B) Military discipline and leadership",
+        "C) Technical knowledge only",
+        "D) Political leadership"
+      ]
+    },
+    {
+      "question_number": 13,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which organization provides military-oriented training to NCC cadets?",
+      "options": [
+        "A) Indian Railways",
+        "B) Indian Armed Forces",
+        "C) State Transport Department",
+        "D) Election Commission"
+      ]
+    },
+    {
+      "question_number": 14,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of DG NCC?",
+      "options": [
+        "A) Deputy General NCC",
+        "B) Director General NCC",
+        "C) District General NCC",
+        "D) Defence Group NCC"
+      ]
+    },
+    {
+      "question_number": 15,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which colour represents the Army wing in the NCC flag?",
+      "options": [
+        "A) Red",
+        "B) Blue",
+        "C) Green",
+        "D) Yellow"
+      ]
+    },
+    {
+      "question_number": 16,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which colour represents the Navy wing in the NCC flag?",
+      "options": [
+        "A) Red",
+        "B) Dark Blue",
+        "C) Light Blue",
+        "D) White"
+      ]
+    },
+    {
+      "question_number": 17,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which colour represents the Air Force wing in the NCC flag?",
+      "options": [
+        "A) Green",
+        "B) Red",
+        "C) Light Blue",
+        "D) Black"
+      ]
+    },
+    {
+      "question_number": 18,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What does NCC promote among students?",
+      "options": [
+        "A) National integration",
+        "B) Regional discrimination",
+        "C) Individual competition only",
+        "D) Political campaigning"
+      ]
+    },
+    {
+      "question_number": 19,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which certificate is generally awarded at the school level in NCC?",
+      "options": [
+        "A) A Certificate",
+        "B) B Certificate",
+        "C) C Certificate",
+        "D) D Certificate"
+      ]
+    },
+    {
+      "question_number": 20,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which certificate is awarded to eligible senior division and senior wing cadets after the prescribed training and examination?",
+      "options": [
+        "A) A Certificate",
+        "B) B Certificate",
+        "C) C Certificate",
+        "D) D Certificate"
+      ]
+    },
+    {
+      "question_number": 21,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which is the highest NCC certificate?",
+      "options": [
+        "A) A Certificate",
+        "B) B Certificate",
+        "C) C Certificate",
+        "D) D Certificate"
+      ]
+    },
+    {
+      "question_number": 22,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which quality is most important for an NCC cadet?",
+      "options": [
+        "A) Indiscipline",
+        "B) Leadership",
+        "C) Selfishness",
+        "D) Carelessness"
+      ]
+    },
+    {
+      "question_number": 23,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "NCC training includes which of the following?",
+      "options": [
+        "A) Drill",
+        "B) Social service",
+        "C) Adventure activities",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 24,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important NCC activity?",
+      "options": [
+        "A) Tree plantation",
+        "B) Blood donation awareness",
+        "C) Disaster management",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 25,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "NCC helps students develop which of the following?",
+      "options": [
+        "A) Self-confidence",
+        "B) Discipline",
+        "C) Teamwork",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 26,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of ANO in NCC?",
+      "options": [
+        "A) Assistant National Officer",
+        "B) Associate NCC Officer",
+        "C) Additional Naval Officer",
+        "D) Army National Officer"
+      ]
+    },
+    {
+      "question_number": 27,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Who supervises NCC activities in an educational institution?",
+      "options": [
+        "A) Principal only",
+        "B) Associate NCC Officer",
+        "C) District Collector",
+        "D) Police Commissioner"
+      ]
+    },
+    {
+      "question_number": 28,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of CTO in NCC?",
+      "options": [
+        "A) Cadet Training Officer",
+        "B) Company Training Officer",
+        "C) Command Training Officer",
+        "D) Central Training Officer"
+      ]
+    },
+    {
+      "question_number": 29,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a major NCC training camp?",
+      "options": [
+        "A) Annual Training Camp",
+        "B) Republic Day Camp",
+        "C) National Integration Camp",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 30,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Where is the Republic Day Camp of NCC conducted?",
+      "options": [
+        "A) Mumbai",
+        "B) New Delhi",
+        "C) Kolkata",
+        "D) Bengaluru"
+      ]
+    },
+    {
+      "question_number": 31,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which national event is celebrated on 26 January?",
+      "options": [
+        "A) Independence Day",
+        "B) Republic Day",
+        "C) Constitution Day",
+        "D) NCC Day"
+      ]
+    },
+    {
+      "question_number": 32,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What does the NCC motto \"Unity and Discipline\" emphasize?",
+      "options": [
+        "A) National unity and orderly conduct",
+        "B) Individual wealth",
+        "C) Political power",
+        "D) Personal competition"
+      ]
+    },
+    {
+      "question_number": 33,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a responsibility of an NCC cadet?",
+      "options": [
+        "A) Respecting the national flag",
+        "B) Maintaining discipline",
+        "C) Serving society",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 34,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which activity develops physical fitness among NCC cadets?",
+      "options": [
+        "A) Physical training",
+        "B) Classroom lectures only",
+        "C) Reading newspapers",
+        "D) Computer programming"
+      ]
+    },
+    {
+      "question_number": 35,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of RDC in NCC?",
+      "options": [
+        "A) Regional Defence Camp",
+        "B) Republic Day Camp",
+        "C) Regular Drill Course",
+        "D) Reserve Defence Corps"
+      ]
+    },
+    {
+      "question_number": 36,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of CATC in NCC?",
+      "options": [
+        "A) Combined Annual Training Camp",
+        "B) Cadet Army Training Course",
+        "C) Central Annual Training Centre",
+        "D) Combined Air Training Camp"
+      ]
+    },
+    {
+      "question_number": 37,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which camp promotes national integration among cadets from different states?",
+      "options": [
+        "A) National Integration Camp",
+        "B) Sports Camp",
+        "C) Local Training Camp",
+        "D) Technical Camp"
+      ]
+    },
+    {
+      "question_number": 38,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the primary purpose of drill in NCC?",
+      "options": [
+        "A) Entertainment",
+        "B) Discipline and coordination",
+        "C) Recreation only",
+        "D) Academic improvement"
+      ]
+    },
+    {
+      "question_number": 39,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an adventure activity in NCC?",
+      "options": [
+        "A) Mountaineering",
+        "B) Trekking",
+        "C) Sailing",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 40,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What does the term \"cadet\" mean?",
+      "options": [
+        "A) A trained military officer",
+        "B) A student undergoing military-oriented training",
+        "C) A government employee",
+        "D) A police officer"
+      ]
+    },
+    {
+      "question_number": 41,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following promotes environmental awareness through NCC?",
+      "options": [
+        "A) Tree plantation",
+        "B) Cleanliness drives",
+        "C) Water conservation campaigns",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 42,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which day is celebrated as India's Independence Day?",
+      "options": [
+        "A) 26 January",
+        "B) 15 August",
+        "C) 2 October",
+        "D) 14 November"
+      ]
+    },
+    {
+      "question_number": 43,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is the national anthem of India?",
+      "options": [
+        "A) Vande Mataram",
+        "B) Jana Gana Mana",
+        "C) Hum Sab Bharatiya Hain",
+        "D) Sare Jahan Se Achha"
+      ]
+    },
+    {
+      "question_number": 44,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which quality enables an NCC cadet to work effectively in a group?",
+      "options": [
+        "A) Team spirit",
+        "B) Selfishness",
+        "C) Arrogance",
+        "D) Negligence"
+      ]
+    },
+    {
+      "question_number": 45,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is the correct behaviour during the National Anthem?",
+      "options": [
+        "A) Continue walking",
+        "B) Stand at attention",
+        "C) Talk with friends",
+        "D) Sit casually"
+      ]
+    },
+    {
+      "question_number": 46,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which wing of NCC provides aviation-related exposure and training?",
+      "options": [
+        "A) Army Wing",
+        "B) Naval Wing",
+        "C) Air Wing",
+        "D) Medical Wing"
+      ]
+    },
+    {
+      "question_number": 47,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which wing of NCC provides naval-related training?",
+      "options": [
+        "A) Army Wing",
+        "B) Naval Wing",
+        "C) Air Wing",
+        "D) Police Wing"
+      ]
+    },
+    {
+      "question_number": 48,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which wing provides basic military training related to land forces?",
+      "options": [
+        "A) Army Wing",
+        "B) Naval Wing",
+        "C) Air Wing",
+        "D) Medical Wing"
+      ]
+    },
+    {
+      "question_number": 49,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the main purpose of community service activities in NCC?",
+      "options": [
+        "A) Personal publicity",
+        "B) Social responsibility",
+        "C) Commercial development",
+        "D) Political campaigning"
+      ]
+    },
+    {
+      "question_number": 50,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a disaster management activity undertaken by NCC cadets?",
+      "options": [
+        "A) Rescue awareness",
+        "B) First-aid assistance",
+        "C) Relief support",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 51,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What does first aid mean?",
+      "options": [
+        "A) Immediate assistance given to an injured person",
+        "B) Permanent medical treatment",
+        "C) Surgical operation",
+        "D) Medical examination only"
+      ]
+    },
+    {
+      "question_number": 52,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which organization is responsible for conducting NCC training at the national level?",
+      "options": [
+        "A) University Grants Commission",
+        "B) NCC Directorate General",
+        "C) Election Commission",
+        "D) UPSC"
+      ]
+    },
+    {
+      "question_number": 53,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the main purpose of the NCC uniform?",
+      "options": [
+        "A) Fashion",
+        "B) Uniformity, identity and discipline",
+        "C) Personal decoration",
+        "D) Sports performance"
+      ]
+    },
+    {
+      "question_number": 54,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of PI Staff in NCC?",
+      "options": [
+        "A) Permanent Instructor Staff",
+        "B) Personal Information Staff",
+        "C) Police Instructor Staff",
+        "D) Physical Instructor Staff"
+      ]
+    },
+    {
+      "question_number": 55,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of ATC in NCC?",
+      "options": [
+        "A) Annual Training Camp",
+        "B) Army Training Centre",
+        "C) Advanced Technical Course",
+        "D) Air Training Course"
+      ]
+    },
+    {
+      "question_number": 56,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important feature of NCC training?",
+      "options": [
+        "A) Leadership development",
+        "B) Character development",
+        "C) National integration",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 57,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the main objective of the NCC Republic Day Camp?",
+      "options": [
+        "A) To select cadets for national-level participation and showcase NCC activities",
+        "B) To conduct university examinations",
+        "C) To provide employment",
+        "D) To conduct political meetings"
+      ]
+    },
+    {
+      "question_number": 58,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of YEP in NCC?",
+      "options": [
+        "A) Youth Exchange Programme",
+        "B) Young Education Programme",
+        "C) Youth Employment Project",
+        "D) Yearly Examination Programme"
+      ]
+    },
+    {
+      "question_number": 59,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the purpose of the NCC Youth Exchange Programme?",
+      "options": [
+        "A) International cultural exchange and understanding",
+        "B) Commercial training",
+        "C) Political campaigning",
+        "D) Sports selection only"
+      ]
+    },
+    {
+      "question_number": 60,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a national-level NCC activity?",
+      "options": [
+        "A) Republic Day Parade",
+        "B) College cultural fest",
+        "C) Department seminar",
+        "D) Local examination"
+      ]
+    },
+    {
+      "question_number": 61,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the main objective of physical training in NCC?",
+      "options": [
+        "A) Improve fitness and endurance",
+        "B) Increase laziness",
+        "C) Avoid teamwork",
+        "D) Develop unhealthy habits"
+      ]
+    },
+    {
+      "question_number": 62,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What does map reading help NCC cadets to understand?",
+      "options": [
+        "A) Geographical directions and locations",
+        "B) Computer networks",
+        "C) Financial accounts",
+        "D) Language grammar"
+      ]
+    },
+    {
+      "question_number": 63,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which instrument is commonly used for determining directions?",
+      "options": [
+        "A) Thermometer",
+        "B) Compass",
+        "C) Barometer",
+        "D) Ammeter"
+      ]
+    },
+    {
+      "question_number": 64,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which direction does a magnetic compass needle generally indicate?",
+      "options": [
+        "A) East-West",
+        "B) North-South",
+        "C) Up-Down",
+        "D) Northeast-Southwest"
+      ]
+    },
+    {
+      "question_number": 65,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the purpose of a parade in NCC?",
+      "options": [
+        "A) Demonstrating discipline and coordination",
+        "B) Entertainment only",
+        "C) Political campaigning",
+        "D) Commercial advertising"
+      ]
+    },
+    {
+      "question_number": 66,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important value of NCC?",
+      "options": [
+        "A) Patriotism",
+        "B) Integrity",
+        "C) Self-discipline",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 67,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of SD in NCC?",
+      "options": [
+        "A) Senior Division",
+        "B) Student Department",
+        "C) Special Duty",
+        "D) Service Division"
+      ]
+    },
+    {
+      "question_number": 68,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of SW in NCC?",
+      "options": [
+        "A) Senior Wing",
+        "B) Special Wing",
+        "C) Student Wing",
+        "D) Service Wing"
+      ]
+    },
+    {
+      "question_number": 69,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of JD in NCC?",
+      "options": [
+        "A) Junior Division",
+        "B) Joint Division",
+        "C) Junior Defence",
+        "D) Joint Duty"
+      ]
+    },
+    {
+      "question_number": 70,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the full form of JW in NCC?",
+      "options": [
+        "A) Junior Wing",
+        "B) Joint Wing",
+        "C) Junior Work",
+        "D) Joint Warfare"
+      ]
+    },
+    {
+      "question_number": 71,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is generally associated with NCC enrolment?",
+      "options": [
+        "A) Voluntary participation",
+        "B) Compulsory military service",
+        "C) Permanent employment",
+        "D) Political membership"
+      ]
+    },
+    {
+      "question_number": 72,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important purpose of weapon training in NCC?",
+      "options": [
+        "A) Responsible handling and safety awareness",
+        "B) Entertainment",
+        "C) Commercial production",
+        "D) Political training"
+      ]
+    },
+    {
+      "question_number": 73,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important safety rule during NCC training?",
+      "options": [
+        "A) Follow instructor instructions",
+        "B) Ignore safety procedures",
+        "C) Handle equipment carelessly",
+        "D) Avoid supervision"
+      ]
+    },
+    {
+      "question_number": 74,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which national symbol represents the unity and sovereignty of India?",
+      "options": [
+        "A) National Flag",
+        "B) State flag",
+        "C) Political party symbol",
+        "D) School badge"
+      ]
+    },
+    {
+      "question_number": 75,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the significance of the National Flag in NCC?",
+      "options": [
+        "A) It represents national pride and unity",
+        "B) It represents an individual",
+        "C) It represents a private organization",
+        "D) It represents a sports team"
+      ]
+    },
+    {
+      "question_number": 76,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following activities develops confidence among NCC cadets?",
+      "options": [
+        "A) Public speaking",
+        "B) Leadership activities",
+        "C) Adventure training",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 77,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the primary role of an NCC cadet during a cleanliness campaign?",
+      "options": [
+        "A) Encourage public participation in cleanliness",
+        "B) Create waste",
+        "C) Avoid public interaction",
+        "D) Damage public property"
+      ]
+    },
+    {
+      "question_number": 78,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a national disaster?",
+      "options": [
+        "A) Earthquake",
+        "B) Flood",
+        "C) Cyclone",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 79,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What should a cadet do during a fire emergency?",
+      "options": [
+        "A) Panic and run randomly",
+        "B) Inform authorities and follow evacuation procedures",
+        "C) Hide the incident",
+        "D) Ignore the emergency"
+      ]
+    },
+    {
+      "question_number": 80,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a major objective of NCC adventure activities?",
+      "options": [
+        "A) Develop courage and confidence",
+        "B) Encourage fear",
+        "C) Avoid responsibility",
+        "D) Promote indiscipline"
+      ]
+    },
+    {
+      "question_number": 81,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which quality is demonstrated by helping another cadet?",
+      "options": [
+        "A) Cooperation",
+        "B) Jealousy",
+        "C) Negligence",
+        "D) Selfishness"
+      ]
+    },
+    {
+      "question_number": 82,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a water-based activity associated with the NCC Naval Wing?",
+      "options": [
+        "A) Sailing",
+        "B) Mountaineering",
+        "C) Paragliding",
+        "D) Trekking"
+      ]
+    },
+    {
+      "question_number": 83,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an aviation-related activity associated with NCC Air Wing?",
+      "options": [
+        "A) Gliding",
+        "B) Scuba diving",
+        "C) Rafting",
+        "D) Rock climbing"
+      ]
+    },
+    {
+      "question_number": 84,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a land-based adventure activity?",
+      "options": [
+        "A) Trekking",
+        "B) Sailing",
+        "C) Swimming",
+        "D) Scuba diving"
+      ]
+    },
+    {
+      "question_number": 85,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important aspect of leadership?",
+      "options": [
+        "A) Decision-making",
+        "B) Responsibility",
+        "C) Communication",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 86,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is the best example of discipline?",
+      "options": [
+        "A) Reporting late",
+        "B) Following instructions and maintaining punctuality",
+        "C) Ignoring orders",
+        "D) Disturbing others"
+      ]
+    },
+    {
+      "question_number": 87,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the importance of national integration in NCC?",
+      "options": [
+        "A) Promoting unity among people of different backgrounds",
+        "B) Encouraging discrimination",
+        "C) Promoting regional conflicts",
+        "D) Separating communities"
+      ]
+    },
+    {
+      "question_number": 88,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the purpose of NCC social service activities?",
+      "options": [
+        "A) Community development",
+        "B) Social awareness",
+        "C) Public welfare",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 89,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is a good citizenship quality promoted by NCC?",
+      "options": [
+        "A) Respect for others",
+        "B) Responsibility",
+        "C) Respect for law",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 90,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the role of NCC cadets during blood donation awareness campaigns?",
+      "options": [
+        "A) Create awareness and motivate voluntary donation",
+        "B) Collect blood without authorization",
+        "C) Discourage donation",
+        "D) Avoid participation"
+      ]
+    },
+    {
+      "question_number": 91,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the purpose of obstacle training in NCC?",
+      "options": [
+        "A) Develop physical fitness and confidence",
+        "B) Reduce coordination",
+        "C) Encourage laziness",
+        "D) Avoid physical activity"
+      ]
+    },
+    {
+      "question_number": 92,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important component of NCC training?",
+      "options": [
+        "A) Weapon training",
+        "B) Drill",
+        "C) Social service",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 93,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What does the NCC certificate C help cadets demonstrate?",
+      "options": [
+        "A) Completion of prescribed advanced NCC training and examination",
+        "B) Completion of primary education",
+        "C) Completion of a computer course",
+        "D) Completion of a sports tournament"
+      ]
+    },
+    {
+      "question_number": 94,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important benefit of NCC participation?",
+      "options": [
+        "A) Personality development",
+        "B) Leadership skills",
+        "C) Confidence building",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 95,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which organization is responsible for national defence in India?",
+      "options": [
+        "A) Indian Armed Forces",
+        "B) Indian Railways",
+        "C) Election Commission",
+        "D) University Grants Commission"
+      ]
+    },
+    {
+      "question_number": 96,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What is the importance of punctuality in NCC?",
+      "options": [
+        "A) It maintains discipline and efficiency",
+        "B) It creates confusion",
+        "C) It delays activities",
+        "D) It reduces responsibility"
+      ]
+    },
+    {
+      "question_number": 97,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is an important NCC value during national celebrations?",
+      "options": [
+        "A) Patriotism",
+        "B) Unity",
+        "C) Respect for national symbols",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 98,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "What should an NCC cadet do when witnessing an accident?",
+      "options": [
+        "A) Ignore it",
+        "B) Inform emergency services and assist safely",
+        "C) Crowd around the victim",
+        "D) Spread rumours"
+      ]
+    },
+    {
+      "question_number": 99,
+      "section": "PART I – NATIONAL CADET CORPS (NCC)",
+      "question_text": "Which of the following is the main purpose of NCC in educational institutions?",
+      "options": [
+        "A) Develop disciplined and responsible citizens",
+        "B) Replace academic education",
+        "C) Provide only military employment",
+        "D) Promote political activities"
+      ]
+    },
+    {
+      "question_number": 100,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which statement best describes NCC?",
+      "options": [
+        "A) An organization for political training",
+        "B) A youth organization promoting discipline, leadership and national service",
+        "C) A commercial organization",
+        "D) A private sports club"
+      ]
+    },
+    {
+      "question_number": 101,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the full form of NSS?",
+      "options": [
+        "A) National Security Service",
+        "B) National Service Scheme",
+        "C) National Social Service",
+        "D) National Student Scheme"
+      ]
+    },
+    {
+      "question_number": 102,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "In which year was NSS launched in India?",
+      "options": [
+        "A) 1948",
+        "B) 1955",
+        "C) 1969",
+        "D) 1975"
+      ]
+    },
+    {
+      "question_number": 103,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "On which date was NSS launched?",
+      "options": [
+        "A) 15 August 1969",
+        "B) 24 September 1969",
+        "C) 2 October 1969",
+        "D) 26 January 1969"
+      ]
+    },
+    {
+      "question_number": 104,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the motto of NSS?",
+      "options": [
+        "A) Unity and Discipline",
+        "B) Service Before Self",
+        "C) Not Me But You",
+        "D) Work is Worship"
+      ]
+    },
+    {
+      "question_number": 105,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which ministry administers NSS in India?",
+      "options": [
+        "A) Ministry of Defence",
+        "B) Ministry of Youth Affairs and Sports",
+        "C) Ministry of Home Affairs",
+        "D) Ministry of Education"
+      ]
+    },
+    {
+      "question_number": 106,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the main objective of NSS?",
+      "options": [
+        "A) Military training",
+        "B) Personality development through community service",
+        "C) Political development",
+        "D) Commercial development"
+      ]
+    },
+    {
+      "question_number": 107,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which leader's philosophy inspired the NSS motto and its emphasis on service?",
+      "options": [
+        "A) Subhas Chandra Bose",
+        "B) Mahatma Gandhi",
+        "C) Bhagat Singh",
+        "D) Jawaharlal Nehru"
+      ]
+    },
+    {
+      "question_number": 108,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which symbol is used in the NSS logo?",
+      "options": [
+        "A) Ashoka Pillar",
+        "B) Konark Sun Temple Wheel",
+        "C) National Emblem",
+        "D) Lotus Flower"
+      ]
+    },
+    {
+      "question_number": 109,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What does the NSS symbol represent?",
+      "options": [
+        "A) Progress and continuous movement",
+        "B) Political power",
+        "C) Military strength",
+        "D) Economic growth only"
+      ]
+    },
+    {
+      "question_number": 110,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which day is celebrated as NSS Day?",
+      "options": [
+        "A) 12 January",
+        "B) 24 September",
+        "C) 5 June",
+        "D) 15 August"
+      ]
+    },
+    {
+      "question_number": 111,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the main purpose of the NSS motto \"Not Me But You\"?",
+      "options": [
+        "A) Individual development only",
+        "B) Selfless service and concern for others",
+        "C) Personal achievement",
+        "D) Competition among students"
+      ]
+    },
+    {
+      "question_number": 112,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important NSS activity?",
+      "options": [
+        "A) Blood donation",
+        "B) Tree plantation",
+        "C) Cleanliness campaigns",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 113,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Who supervises NSS activities at the institutional level?",
+      "options": [
+        "A) Programme Officer",
+        "B) District Collector",
+        "C) Police Commissioner",
+        "D) Vice-Chancellor only"
+      ]
+    },
+    {
+      "question_number": 114,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the full form of PO in NSS?",
+      "options": [
+        "A) Public Officer",
+        "B) Programme Officer",
+        "C) Project Organizer",
+        "D) Principal Officer"
+      ]
+    },
+    {
+      "question_number": 115,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "NSS volunteers are generally recruited from which group?",
+      "options": [
+        "A) School and college students",
+        "B) Only government employees",
+        "C) Only retired people",
+        "D) Only military personnel"
+      ]
+    },
+    {
+      "question_number": 116,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the primary purpose of NSS special camps?",
+      "options": [
+        "A) Entertainment",
+        "B) Intensive community service and rural development",
+        "C) Commercial training",
+        "D) Political campaigning"
+      ]
+    },
+    {
+      "question_number": 117,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the usual duration of an NSS special camp?",
+      "options": [
+        "A) 3 days",
+        "B) 5 days",
+        "C) 7 days",
+        "D) 15 days"
+      ]
+    },
+    {
+      "question_number": 118,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the standard prescribed duration of regular NSS activities per volunteer in an academic year?",
+      "options": [
+        "A) 60 hours",
+        "B) 100 hours",
+        "C) 120 hours",
+        "D) 200 hours"
+      ]
+    },
+    {
+      "question_number": 119,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the usual total duration of regular NSS activities over two years?",
+      "options": [
+        "A) 120 hours",
+        "B) 180 hours",
+        "C) 240 hours",
+        "D) 300 hours"
+      ]
+    },
+    {
+      "question_number": 120,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is the main focus of NSS?",
+      "options": [
+        "A) Community development",
+        "B) Social responsibility",
+        "C) Youth development",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 121,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What do the colours in the NSS badge represent?",
+      "options": [
+        "A) Red and Navy Blue",
+        "B) Green and Yellow",
+        "C) Black and White",
+        "D) Orange and Green"
+      ]
+    },
+    {
+      "question_number": 122,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What does the red colour in the NSS badge represent?",
+      "options": [
+        "A) Peace",
+        "B) Energy and spirit",
+        "C) Water",
+        "D) Agriculture"
+      ]
+    },
+    {
+      "question_number": 123,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What does the navy blue colour in the NSS badge represent?",
+      "options": [
+        "A) The cosmos and the universe",
+        "B) Agriculture",
+        "C) Military strength",
+        "D) Industrial development"
+      ]
+    },
+    {
+      "question_number": 124,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "How many spokes are there in the NSS wheel symbol?",
+      "options": [
+        "A) 6",
+        "B) 8",
+        "C) 10",
+        "D) 12"
+      ]
+    },
+    {
+      "question_number": 125,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What do the eight bars or spokes of the NSS wheel signify?",
+      "options": [
+        "A) Eight states of India",
+        "B) Twenty-four hours of the day",
+        "C) Eight national festivals",
+        "D) Eight principles of education"
+      ]
+    },
+    {
+      "question_number": 126,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of community service?",
+      "options": [
+        "A) Organizing a cleanliness drive",
+        "B) Promoting social awareness",
+        "C) Helping disadvantaged communities",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 127,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which programme encourages NSS volunteers to protect the environment?",
+      "options": [
+        "A) Tree plantation",
+        "B) Waste management awareness",
+        "C) Water conservation",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 128,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a rural development activity under NSS?",
+      "options": [
+        "A) Village cleanliness",
+        "B) Health awareness",
+        "C) Literacy campaigns",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 129,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the main objective of an NSS literacy campaign?",
+      "options": [
+        "A) Promote education among people",
+        "B) Promote unemployment",
+        "C) Reduce school enrolment",
+        "D) Discourage learning"
+      ]
+    },
+    {
+      "question_number": 130,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a health-related NSS activity?",
+      "options": [
+        "A) Health awareness camp",
+        "B) Blood donation camp",
+        "C) Medical awareness programme",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 131,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which national day is observed as World Environment Day?",
+      "options": [
+        "A) 5 June",
+        "B) 15 August",
+        "C) 24 September",
+        "D) 2 October"
+      ]
+    },
+    {
+      "question_number": 132,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "When is International Yoga Day celebrated?",
+      "options": [
+        "A) 5 June",
+        "B) 21 June",
+        "C) 12 January",
+        "D) 1 December"
+      ]
+    },
+    {
+      "question_number": 133,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "When is National Youth Day celebrated in India?",
+      "options": [
+        "A) 12 January",
+        "B) 24 September",
+        "C) 14 November",
+        "D) 5 September"
+      ]
+    },
+    {
+      "question_number": 134,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "National Youth Day is celebrated to commemorate the birth anniversary of whom?",
+      "options": [
+        "A) Mahatma Gandhi",
+        "B) Swami Vivekananda",
+        "C) Jawaharlal Nehru",
+        "D) Sardar Vallabhbhai Patel"
+      ]
+    },
+    {
+      "question_number": 135,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which day is celebrated as World AIDS Day?",
+      "options": [
+        "A) 1 December",
+        "B) 5 June",
+        "C) 24 September",
+        "D) 10 December"
+      ]
+    },
+    {
+      "question_number": 136,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which day is observed as International Literacy Day?",
+      "options": [
+        "A) 8 September",
+        "B) 5 June",
+        "C) 12 January",
+        "D) 21 June"
+      ]
+    },
+    {
+      "question_number": 137,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which day is celebrated as World Health Day?",
+      "options": [
+        "A) 7 April",
+        "B) 1 May",
+        "C) 15 August",
+        "D) 24 September"
+      ]
+    },
+    {
+      "question_number": 138,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a major objective of NSS in rural areas?",
+      "options": [
+        "A) Improve living conditions",
+        "B) Create social awareness",
+        "C) Encourage community participation",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 139,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the role of NSS volunteers during disaster situations?",
+      "options": [
+        "A) Spread rumours",
+        "B) Assist in relief and awareness activities under proper guidance",
+        "C) Create panic",
+        "D) Ignore affected people"
+      ]
+    },
+    {
+      "question_number": 140,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of a social awareness campaign?",
+      "options": [
+        "A) Anti-drug awareness",
+        "B) Road safety awareness",
+        "C) Gender equality awareness",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 141,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the primary aim of a blood donation camp?",
+      "options": [
+        "A) Create awareness and facilitate voluntary blood donation",
+        "B) Sell blood",
+        "C) Conduct medical examinations only",
+        "D) Provide employment"
+      ]
+    },
+    {
+      "question_number": 142,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a good practice for environmental protection?",
+      "options": [
+        "A) Avoiding single-use plastics",
+        "B) Planting trees",
+        "C) Conserving water",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 143,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important objective of NSS in colleges?",
+      "options": [
+        "A) Develop social responsibility among students",
+        "B) Encourage individual selfishness",
+        "C) Promote discrimination",
+        "D) Discourage community participation"
+      ]
+    },
+    {
+      "question_number": 144,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following activities helps promote gender equality?",
+      "options": [
+        "A) Awareness programmes",
+        "B) Equal educational opportunities",
+        "C) Community discussions",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 145,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the primary purpose of a village adoption programme under NSS?",
+      "options": [
+        "A) Support village development through sustained community engagement",
+        "B) Establish commercial industries",
+        "C) Promote political activities",
+        "D) Conduct sports competitions only"
+      ]
+    },
+    {
+      "question_number": 146,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a sanitation-related NSS activity?",
+      "options": [
+        "A) Construction awareness for toilets",
+        "B) Waste disposal awareness",
+        "C) Public cleanliness campaigns",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 147,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of a health awareness activity?",
+      "options": [
+        "A) Nutrition awareness",
+        "B) Personal hygiene awareness",
+        "C) Disease prevention awareness",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 148,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is the correct meaning of volunteerism?",
+      "options": [
+        "A) Working willingly for the benefit of others",
+        "B) Working only for money",
+        "C) Avoiding social responsibility",
+        "D) Working under compulsion only"
+      ]
+    },
+    {
+      "question_number": 149,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the importance of teamwork in NSS?",
+      "options": [
+        "A) It improves cooperation and collective achievement",
+        "B) It creates conflicts",
+        "C) It discourages participation",
+        "D) It reduces efficiency"
+      ]
+    },
+    {
+      "question_number": 150,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the primary role of an NSS volunteer?",
+      "options": [
+        "A) Serve society and contribute to community development",
+        "B) Promote political parties",
+        "C) Earn commercial profits",
+        "D) Avoid social activities"
+      ]
+    },
+    {
+      "question_number": 151,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important quality of an NSS volunteer?",
+      "options": [
+        "A) Empathy",
+        "B) Cooperation",
+        "C) Responsibility",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 152,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a major activity during NSS special camps?",
+      "options": [
+        "A) Community surveys",
+        "B) Health awareness",
+        "C) Village cleanliness",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 153,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the purpose of conducting a community survey?",
+      "options": [
+        "A) Identify local problems and needs",
+        "B) Collect personal wealth",
+        "C) Promote political parties",
+        "D) Avoid public participation"
+      ]
+    },
+    {
+      "question_number": 154,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a major concern addressed by NSS?",
+      "options": [
+        "A) Poverty",
+        "B) Illiteracy",
+        "C) Environmental degradation",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 155,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the primary purpose of an NSS awareness rally?",
+      "options": [
+        "A) Spread social messages among the public",
+        "B) Promote commercial products",
+        "C) Conduct elections",
+        "D) Entertain participants only"
+      ]
+    },
+    {
+      "question_number": 156,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a road safety measure promoted by NSS?",
+      "options": [
+        "A) Wearing helmets",
+        "B) Wearing seat belts",
+        "C) Following traffic rules",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 157,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a common objective of an anti-drug campaign?",
+      "options": [
+        "A) Prevent substance abuse",
+        "B) Encourage drug consumption",
+        "C) Promote addiction",
+        "D) Increase drug availability"
+      ]
+    },
+    {
+      "question_number": 158,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the main purpose of a voter awareness programme?",
+      "options": [
+        "A) Encourage informed and responsible voting",
+        "B) Support a particular political party",
+        "C) Discourage voting",
+        "D) Influence voters illegally"
+      ]
+    },
+    {
+      "question_number": 159,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of digital literacy?",
+      "options": [
+        "A) Learning to use digital devices and online services",
+        "B) Avoiding technology",
+        "C) Using only printed books",
+        "D) Ignoring internet safety"
+      ]
+    },
+    {
+      "question_number": 160,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the purpose of NSS programmes related to women empowerment?",
+      "options": [
+        "A) Promote equality and opportunities for women",
+        "B) Restrict women's education",
+        "C) Discourage employment",
+        "D) Promote discrimination"
+      ]
+    },
+    {
+      "question_number": 161,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important feature of NSS?",
+      "options": [
+        "A) Student participation in community service",
+        "B) Political membership",
+        "C) Compulsory military service",
+        "D) Commercial activity"
+      ]
+    },
+    {
+      "question_number": 162,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of waste management?",
+      "options": [
+        "A) Segregating wet and dry waste",
+        "B) Dumping garbage in rivers",
+        "C) Burning plastic in open areas",
+        "D) Littering public places"
+      ]
+    },
+    {
+      "question_number": 163,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a renewable source of energy?",
+      "options": [
+        "A) Coal",
+        "B) Petroleum",
+        "C) Solar energy",
+        "D) Natural gas"
+      ]
+    },
+    {
+      "question_number": 164,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following helps conserve water?",
+      "options": [
+        "A) Rainwater harvesting",
+        "B) Leaving taps open",
+        "C) Water wastage",
+        "D) Polluting water bodies"
+      ]
+    },
+    {
+      "question_number": 165,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the main purpose of an NSS blood grouping camp?",
+      "options": [
+        "A) Create awareness about blood groups and support voluntary donor identification",
+        "B) Sell blood",
+        "C) Conduct political activities",
+        "D) Promote commercial services"
+      ]
+    },
+    {
+      "question_number": 166,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important activity for promoting national integration?",
+      "options": [
+        "A) Cultural exchange",
+        "B) Community interaction",
+        "C) National celebrations",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 167,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What does social equality mean?",
+      "options": [
+        "A) Equal rights and opportunities for all",
+        "B) Special privileges based on wealth",
+        "C) Discrimination based on caste",
+        "D) Denial of education"
+      ]
+    },
+    {
+      "question_number": 168,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a constitutional value promoted through NSS?",
+      "options": [
+        "A) Justice",
+        "B) Liberty",
+        "C) Equality and fraternity",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 169,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is the best way to prevent the spread of communicable diseases?",
+      "options": [
+        "A) Maintaining hygiene",
+        "B) Following medical advice",
+        "C) Creating public awareness",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 170,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the objective of a nutrition awareness programme?",
+      "options": [
+        "A) Promote healthy eating habits",
+        "B) Encourage unhealthy food",
+        "C) Reduce food safety",
+        "D) Discourage balanced diets"
+      ]
+    },
+    {
+      "question_number": 171,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important responsibility of NSS volunteers during a public health campaign?",
+      "options": [
+        "A) Share verified health information",
+        "B) Spread rumours",
+        "C) Provide unauthorized medical treatment",
+        "D) Discourage vaccination"
+      ]
+    },
+    {
+      "question_number": 172,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a suitable activity for promoting education among children?",
+      "options": [
+        "A) Teaching support classes",
+        "B) Organizing literacy drives",
+        "C) Motivating school attendance",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 173,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the purpose of an NSS campus cleanliness programme?",
+      "options": [
+        "A) Maintain a clean and healthy environment",
+        "B) Increase waste generation",
+        "C) Encourage littering",
+        "D) Damage public facilities"
+      ]
+    },
+    {
+      "question_number": 174,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of civic responsibility?",
+      "options": [
+        "A) Following laws",
+        "B) Keeping public places clean",
+        "C) Helping the community",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 175,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the importance of the NSS motto in daily life?",
+      "options": [
+        "A) It encourages selflessness and service to others",
+        "B) It encourages selfishness",
+        "C) It promotes competition only",
+        "D) It discourages social interaction"
+      ]
+    },
+    {
+      "question_number": 176,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a major objective of NSS youth development programmes?",
+      "options": [
+        "A) Develop leadership qualities",
+        "B) Improve communication skills",
+        "C) Promote social awareness",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 177,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the role of an NSS volunteer in a tree plantation drive?",
+      "options": [
+        "A) Plant and help protect saplings",
+        "B) Cut down trees",
+        "C) Damage plants",
+        "D) Ignore environmental issues"
+      ]
+    },
+    {
+      "question_number": 178,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a major cause of air pollution?",
+      "options": [
+        "A) Vehicle emissions",
+        "B) Industrial emissions",
+        "C) Burning of waste",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 179,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the main objective of a plastic-free campaign?",
+      "options": [
+        "A) Reduce plastic pollution",
+        "B) Increase plastic consumption",
+        "C) Encourage littering",
+        "D) Promote waste burning"
+      ]
+    },
+    {
+      "question_number": 180,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an example of sustainable development?",
+      "options": [
+        "A) Using resources responsibly",
+        "B) Wasting natural resources",
+        "C) Increasing pollution",
+        "D) Destroying forests"
+      ]
+    },
+    {
+      "question_number": 181,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the purpose of an NSS community development programme?",
+      "options": [
+        "A) Improve the quality of life of people",
+        "B) Promote discrimination",
+        "C) Reduce public awareness",
+        "D) Encourage social conflicts"
+      ]
+    },
+    {
+      "question_number": 182,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important quality for an NSS Programme Officer?",
+      "options": [
+        "A) Leadership",
+        "B) Planning ability",
+        "C) Communication skills",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 183,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is the best method of resolving community problems?",
+      "options": [
+        "A) Community participation and discussion",
+        "B) Ignoring the problem",
+        "C) Creating conflicts",
+        "D) Spreading rumours"
+      ]
+    },
+    {
+      "question_number": 184,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the purpose of an NSS awareness programme on child rights?",
+      "options": [
+        "A) Protect children's rights and welfare",
+        "B) Encourage child labour",
+        "C) Discourage education",
+        "D) Promote exploitation"
+      ]
+    },
+    {
+      "question_number": 185,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important child right?",
+      "options": [
+        "A) Right to education",
+        "B) Right to protection",
+        "C) Right to development",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 186,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important objective of road safety awareness?",
+      "options": [
+        "A) Reduce road accidents",
+        "B) Encourage rash driving",
+        "C) Ignore traffic signals",
+        "D) Avoid safety equipment"
+      ]
+    },
+    {
+      "question_number": 187,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important part of personal hygiene?",
+      "options": [
+        "A) Regular handwashing",
+        "B) Clean drinking water",
+        "C) Proper sanitation",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 188,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a suitable response to a natural disaster?",
+      "options": [
+        "A) Follow official instructions",
+        "B) Assist affected people safely",
+        "C) Support relief activities",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 189,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the primary objective of a blood donation awareness rally?",
+      "options": [
+        "A) Encourage voluntary blood donation",
+        "B) Promote commercial blood sales",
+        "C) Discourage donors",
+        "D) Create fear among people"
+      ]
+    },
+    {
+      "question_number": 190,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important aspect of community participation?",
+      "options": [
+        "A) Involving local people in decision-making",
+        "B) Ignoring local needs",
+        "C) Avoiding public meetings",
+        "D) Discouraging cooperation"
+      ]
+    },
+    {
+      "question_number": 191,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following activities helps promote national unity?",
+      "options": [
+        "A) Inter-state cultural programmes",
+        "B) Community service",
+        "C) Celebrating national festivals together",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 192,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the purpose of an NSS programme on consumer awareness?",
+      "options": [
+        "A) Educate people about consumer rights",
+        "B) Promote unfair trade",
+        "C) Encourage fraud",
+        "D) Discourage consumer protection"
+      ]
+    },
+    {
+      "question_number": 193,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a fundamental duty of Indian citizens?",
+      "options": [
+        "A) Protect and improve the natural environment",
+        "B) Damage public property",
+        "C) Disrespect the Constitution",
+        "D) Encourage violence"
+      ]
+    },
+    {
+      "question_number": 194,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which Article of the Indian Constitution deals with the fundamental duty to protect the environment?",
+      "options": [
+        "A) Article 14",
+        "B) Article 19",
+        "C) Article 51A(g)",
+        "D) Article 32"
+      ]
+    },
+    {
+      "question_number": 195,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is a constitutional provision related to public health?",
+      "options": [
+        "A) Article 21A",
+        "B) Article 47",
+        "C) Article 19",
+        "D) Article 32"
+      ]
+    },
+    {
+      "question_number": 196,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is the best example of selfless service?",
+      "options": [
+        "A) Helping needy people without expecting personal benefits",
+        "B) Helping only for publicity",
+        "C) Avoiding social work",
+        "D) Demanding payment for every voluntary activity"
+      ]
+    },
+    {
+      "question_number": 197,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the importance of NSS certificates?",
+      "options": [
+        "A) They recognize participation and prescribed service activities",
+        "B) They automatically guarantee government employment",
+        "C) They replace academic degrees",
+        "D) They provide automatic admission to all universities"
+      ]
+    },
+    {
+      "question_number": 198,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which of the following is an important outcome of NSS participation?",
+      "options": [
+        "A) Responsible citizenship",
+        "B) Social awareness",
+        "C) Personality development",
+        "D) All of the above"
+      ]
+    },
+    {
+      "question_number": 199,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "What is the relationship between NSS and community development?",
+      "options": [
+        "A) NSS encourages students to participate in community development",
+        "B) NSS discourages social service",
+        "C) NSS focuses only on classroom learning",
+        "D) NSS has no connection with society"
+      ]
+    },
+    {
+      "question_number": 200,
+      "section": "PART II – NATIONAL SERVICE SCHEME (NSS)",
+      "question_text": "Which statement best describes the National Service Scheme?",
+      "options": [
+        "A) A programme for military training",
+        "B) A student-oriented programme promoting social service and personality development",
+        "C) A programme for commercial development",
+        "D) A programme for political campaigning"
+      ]
+    }
+  ]
+}
