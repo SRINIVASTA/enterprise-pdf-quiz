@@ -2,7 +2,7 @@ import base64
 import json
 import os
 import re
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 import requests
 import streamlit as st
 from app.core.schemas import (
@@ -23,14 +23,14 @@ def _gh_config():
     }
     return repo.strip(), headers
 
-def _gh_contents_url(path: str) -> str:
+def _gh_url(endpoint: str) -> str:
     repo, _ = _gh_config()
-    clean_path = path.strip("/")
-    return f"https://{API_HOST}/repos/{repo}/contents/{clean_path}"
+    clean_ep = endpoint.strip("/")
+    return f"https://{API_HOST}/repos/{repo}/{clean_ep}"
 
 def _gh_write_file(path: str, content_str: str, message: str):
     _, headers = _gh_config()
-    url = _gh_contents_url(path)
+    url = _gh_url(f"contents/{path.strip('/')}")
     get_res = requests.get(url, headers=headers, timeout=10)
     sha = get_res.json().get("sha") if get_res.status_code == 200 else None
 
@@ -46,7 +46,7 @@ def _gh_write_file(path: str, content_str: str, message: str):
 
 def _gh_read_file(path: str) -> Optional[str]:
     _, headers = _gh_config()
-    url = _gh_contents_url(path)
+    url = _gh_url(f"contents/{path.strip('/')}")
     try:
         res = requests.get(url, headers=headers, timeout=10)
     except Exception:
@@ -55,6 +55,55 @@ def _gh_read_file(path: str) -> Optional[str]:
         return None
     encoded = res.json().get("content", "")
     return base64.b64decode(encoded).decode("utf-8")
+
+# --- GitHub Repository PDF Helpers ---
+
+@st.cache_data(ttl=60)
+def list_repo_pdfs() -> List[Dict[str, str]]:
+    """Finds all .pdf files already stored anywhere in the GitHub repository."""
+    _, headers = _gh_config()
+    url = _gh_url("git/trees/main?recursive=1")
+    try:
+        res = requests.get(url, headers=headers, timeout=10)
+        if res.status_code != 200:
+            return []
+        tree = res.json().get("tree", [])
+        return [
+            {"path": item["path"], "sha": item["sha"]}
+            for item in tree
+            if item["type"] == "blob" and item["path"].lower().endswith(".pdf")
+        ]
+    except Exception:
+        return []
+
+def fetch_repo_pdf_bytes(blob_sha: str) -> bytes:
+    """Downloads raw PDF bytes from GitHub using its blob SHA."""
+    _, headers = _gh_config()
+    url = _gh_url(f"git/blobs/{blob_sha}")
+    res = requests.get(url, headers=headers, timeout=20)
+    res.raise_for_status()
+    encoded = res.json().get("content", "")
+    return base64.b64decode(encoded)
+
+# --- Approved Student Roll Numbers ---
+
+def save_allowed_rolls(rolls: List[str]):
+    cleaned = sorted(list({r.strip().upper() for r in rolls if r.strip()}))
+    _gh_write_file(
+        "data/config/allowed_rolls.json",
+        json.dumps({"allowed_rolls": cleaned}, indent=2),
+        "Update approved student roll numbers",
+    )
+    st.cache_data.clear()
+
+@st.cache_data(ttl=30)
+def load_allowed_rolls() -> List[str]:
+    raw = _gh_read_file("data/config/allowed_rolls.json")
+    if not raw:
+        return []
+    return json.loads(raw).get("allowed_rolls", [])
+
+# --- Quiz Storage ---
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-zA-Z0-9_-]+", "_", text.strip()).lower()
@@ -102,7 +151,7 @@ def save_parsed_quiz(title: str, time_limit_minutes: int, parsed_items: List[Par
 @st.cache_data(ttl=60)
 def list_available_quizzes() -> List[Tuple[str, str]]:
     _, headers = _gh_config()
-    url = _gh_contents_url("data/quizzes")
+    url = _gh_url("contents/data/quizzes")
     try:
         res = requests.get(url, headers=headers, timeout=10)
     except Exception:
