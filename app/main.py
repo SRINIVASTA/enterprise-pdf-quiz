@@ -1,7 +1,6 @@
 import sys
 from pathlib import Path
 
-# Add the root repo directory (/mount/src/enterprise-pdf-quiz) to Python's path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
@@ -11,22 +10,30 @@ from app.ui.admin_portal import render_admin_portal
 from app.ui.student_portal import render_student_portal
 
 st.set_page_config(
-    page_title="Enterprise PDF Assessment Portal",
+    page_title="Online Examination Portal",
     page_icon="🎓",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
 def main():
-    with st.sidebar:
-        st.title("🎓 Exam System")
-        role = st.radio("Select Portal", ["Student Exam Portal", "Admin Upload Portal"])
-        st.divider()
-        st.caption("Answers remain encrypted/isolated on the server until exam submission.")
+    # Check URL query parameter: ?portal=admin
+    portal_mode = st.query_params.get("portal", "student").lower()
 
-    if role == "Student Exam Portal":
-        render_student_portal()
-    else:
+    if portal_mode == "admin":
         render_admin_portal()
+    else:
+        # Hide Streamlit's default sidebar completely for students
+        st.markdown(
+            """
+            <style>
+                [data-testid="stSidebar"] {display: none;}
+                [data-testid="collapsedControl"] {display: none;}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        render_student_portal()
 
 if __name__ == "__main__":
     main()
