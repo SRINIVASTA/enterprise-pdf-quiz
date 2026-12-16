@@ -8,6 +8,7 @@ if str(ROOT_DIR) not in sys.path:
 import streamlit as st
 from app.ui.admin_portal import render_admin_portal
 from app.ui.student_portal import render_student_portal
+from app.ui.theme import inject_app_css, render_brand_footer
 
 st.set_page_config(
     page_title="Enterprise Examination Portal",
@@ -16,6 +17,8 @@ st.set_page_config(
 )
 
 def main():
+    inject_app_css()
+
     with st.sidebar:
         st.title("🎓 Exam System")
         role = st.radio(
@@ -30,6 +33,8 @@ def main():
         render_student_portal()
     else:
         render_admin_portal()
+
+    render_brand_footer()
 
 if __name__ == "__main__":
     main()
