@@ -13,33 +13,62 @@ from app.services.storage_service import (
 def render_student_portal():
     st.header("📝 Online Examination Portal")
 
-    quizzes = list_available_quizzes()
-    if not quizzes:
-        st.info("No active exams available right now. Please check back later.")
+    # Step 1: Student Roll Number (Password) Login
+    if not st.session_state.get("student_authenticated"):
+        st.info("Enter your authorized **Roll Number** (Password) to reveal your assigned exam.")
+        roll_input = st.text_input("Roll Number (Password)", type="password", placeholder="e.g., NCC202601")
+
+        if st.button("Unlock My Exam", type="primary"):
+            clean_roll = roll_input.strip().upper()
+            if not clean_roll:
+                st.warning("Please enter your Roll Number.")
+                return
+
+            allowed_students = load_allowed_students()
+            if clean_roll not in allowed_students:
+                st.error("❌ Invalid Roll Number. Please check with your Admin.")
+                return
+
+            student_record = allowed_students[clean_roll]
+            st.session_state["student_authenticated"] = True
+            st.session_state["student_id"] = clean_roll
+            st.session_state["student_name"] = student_record["name"]
+            st.session_state["assigned_exams"] = student_record["exams"]
+            st.rerun()
         return
 
-    # Step 1: Student Selection & Exam Setup
+    # Step 2: Reveal Only Assigned Exam(s) & Setup
     if not st.session_state.get("exam_started"):
-        quiz_map = {title: qid for qid, title in quizzes}
-        selected_title = st.selectbox("Select Exam", list(quiz_map.keys()))
-        public_quiz = load_public_quiz(quiz_map[selected_title])
+        col_top1, col_top2 = st.columns([4, 1])
+        with col_top1:
+            st.success(
+                f"👋 Welcome, **{st.session_state['student_name']}** (Roll No: **{st.session_state['student_id']}**)"
+            )
+        with col_top2:
+            if st.button("Logout"):
+                for k in ["student_authenticated", "student_id", "student_name", "assigned_exams"]:
+                    st.session_state.pop(k, None)
+                st.rerun()
 
-        allowed_students = load_allowed_students()
-        if not allowed_students:
-            st.warning("⚠️ No Roll Numbers have been added by the Admin yet. Please check back later.")
+        all_quizzes = list_available_quizzes()
+        assigned = [e.lower() for e in st.session_state.get("assigned_exams", ["ALL"])]
+
+        if "all" in assigned:
+            visible_quizzes = all_quizzes
+        else:
+            visible_quizzes = [
+                (qid, title)
+                for qid, title in all_quizzes
+                if title.strip().lower() in assigned or qid.strip().lower() in assigned
+            ]
+
+        if not visible_quizzes:
+            st.warning("No exam is currently assigned to your Roll Number. Please contact your Admin.")
             return
 
-        # Build searchable dropdown options: "NCC202601 — Ravi Kumar"
-        student_options = {
-            f"{roll} — {name}": (roll, name)
-            for roll, name in allowed_students.items()
-        }
-        selected_student_label = st.selectbox(
-            "Select Your Roll Number & Name (Type to search)",
-            options=list(student_options.keys()),
-            index=None,
-            placeholder="Choose or type your Roll Number / Name...",
-        )
+        quiz_map = {title: qid for qid, title in visible_quizzes}
+        selected_title = st.selectbox("Your Assigned Exam", list(quiz_map.keys()))
+        public_quiz = load_public_quiz(quiz_map[selected_title])
 
         selected_sections = st.multiselect(
             "Select Sections / Topics",
@@ -70,14 +99,9 @@ def render_student_portal():
         )
 
         if st.button("Start Exam", type="primary"):
-            if not selected_student_label:
-                st.warning("Please select your Roll Number & Name from the dropdown list.")
-                return
             if not selected_sections:
                 st.warning("Please select at least one section.")
                 return
-
-            clean_id, clean_name = student_options[selected_student_label]
 
             exam_questions = filter_questions(
                 public_quiz.questions, selected_sections, num_questions, shuffle_q
@@ -89,8 +113,6 @@ def render_student_portal():
             st.session_state["current_page"] = 1
             st.session_state["quiz_id"] = public_quiz.quiz_id
             st.session_state["quiz_title"] = public_quiz.title
-            st.session_state["student_name"] = clean_name
-            st.session_state["student_id"] = clean_id
             st.session_state["exam_questions"] = exam_questions
             st.session_state["user_answers"] = {}
             st.session_state["start_time"] = time.time()
@@ -98,7 +120,7 @@ def render_student_portal():
             st.rerun()
         return
 
-    # Step 2: Active Paginated Exam Interface
+    # Step 3: Active Paginated Exam Interface
     questions = st.session_state["exam_questions"]
     total_q = len(questions)
     page_size = st.session_state.get("page_size", 10)
@@ -208,12 +230,12 @@ def render_student_portal():
             st.session_state["final_score"] = (score, total, breakdown)
             st.rerun()
 
-    # Step 3: Post-Submission Scorecard & Inline Review
+    # Step 4: Post-Submission Scorecard & Inline Review
     else:
         score, total, breakdown = st.session_state["final_score"]
         st.success(
             f"🎉 Exam Submitted! **{st.session_state['student_id']} — {st.session_state['student_name']}** "
-            f"scored **{score} / {total}** ({round((score/total)*100, 1)}%)"
+            f"scored **{score} / {total}** ({round((score / total) * 100, 1)}%)"
         )
 
         st.subheader("Question-by-Question Answer Review")
@@ -226,8 +248,12 @@ def render_student_portal():
                 st.error(f"❌ Incorrect. Correct Answer: **{item['Correct Answer']}**")
             st.divider()
 
-        if st.button("Exit Exam"):
+        if st.button("Exit & Logout"):
             for key in [
+                "student_authenticated",
+                "student_id",
+                "student_name",
+                "assigned_exams",
                 "exam_started",
                 "exam_submitted",
                 "exam_questions",
