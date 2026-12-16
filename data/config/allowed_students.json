@@ -1,0 +1,64 @@
+{
+  "students": {
+    "NCC202601": {
+      "name": "Ravi Kumar",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NCC202602": {
+      "name": "Ananya Sharma",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NCC202603": {
+      "name": "Karthik Reddy",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NCC202604": {
+      "name": "Priya Nair",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NCC202605": {
+      "name": "Suresh Babu",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NSS202601": {
+      "name": "Divya Sri",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NSS202602": {
+      "name": "Sai Charan",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NSS202603": {
+      "name": "Meenakshi Devi",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NSS202604": {
+      "name": "Venkat Rao",
+      "exams": [
+        "NCC & NSS"
+      ]
+    },
+    "NSS202605": {
+      "name": "Tejaswini K",
+      "exams": [
+        "ALL"
+      ]
+    }
+  }
+}
