@@ -1,2 +1,3 @@
-Timestamp,Student Name,Student ID,Exam Title,Score,Total,Percentage
-2026-12-16 16:46:23,Ananya Sharma,NCC202602,NCC & NSS,3,200,1.5%
+Student Name,Student ID,Exam Title,Test Given Time,Test Over Time,Time Taken,Score,Total,Percentage
+Ananya Sharma,NCC202602,NCC & NSS,2026-12-16 16:46:23,2026-12-16 16:46:23,2026-12-16 16:46:23,3,200,1.5%
+Tejaswini K,NSS202605,NCC & NSS,2026-12-16 10:30:02 PM,2026-12-16 10:30:28 PM,0m 26s,2,200,1.0%
