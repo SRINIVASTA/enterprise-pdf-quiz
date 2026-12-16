@@ -43,6 +43,10 @@ def render_student_portal():
             value=min(25, max(1, max_q)),
         )
         shuffle_q = st.checkbox("Shuffle Question Order", value=True)
+        instant_mode = st.checkbox(
+            "Instant Practice Mode (Reveal answer immediately after selecting an option)",
+            value=True,
+        )
 
         if st.button("Start Exam", type="primary"):
             if not student_name.strip() or not student_id.strip():
@@ -57,45 +61,72 @@ def render_student_portal():
             )
             st.session_state["exam_started"] = True
             st.session_state["exam_submitted"] = False
+            st.session_state["instant_mode"] = instant_mode
             st.session_state["quiz_id"] = public_quiz.quiz_id
             st.session_state["quiz_title"] = public_quiz.title
             st.session_state["student_name"] = student_name.strip()
             st.session_state["student_id"] = student_id.strip()
             st.session_state["exam_questions"] = exam_questions
+            st.session_state["user_answers"] = {}
             st.session_state["start_time"] = time.time()
             st.session_state["time_limit_sec"] = public_quiz.time_limit_minutes * 60
             st.rerun()
         return
 
-    # Step 2: Active Exam Interface (Zero answers exist in session_state)
+    # Step 2: Active Exam Interface
     questions = st.session_state["exam_questions"]
     elapsed = int(time.time() - st.session_state["start_time"])
     remaining = max(0, st.session_state["time_limit_sec"] - elapsed)
+    instant_mode = st.session_state.get("instant_mode", True)
 
     if not st.session_state.get("exam_submitted"):
         mins, secs = divmod(remaining, 60)
-        st.warning(f"⏳ Time Remaining: **{mins:02d}:{secs:02d}** | Candidate: **{st.session_state['student_name']}**")
+        st.warning(
+            f"⏳ Time Remaining: **{mins:02d}:{secs:02d}** | Candidate: **{st.session_state['student_name']}**"
+        )
 
-        with st.form("exam_form"):
-            user_answers = {}
-            for idx, q in enumerate(questions, start=1):
-                st.markdown(f"**Q{idx}. [{q.section}] {q.question_text}**")
+        # Load private key on server ONLY when needed to check a locked-in answer
+        private_key = load_private_key(st.session_state["quiz_id"]) if instant_mode else None
+
+        for idx, q in enumerate(questions, start=1):
+            st.markdown(f"**Q{idx}. [{q.section}] {q.question_text}**")
+            already_chosen = st.session_state["user_answers"].get(q.question_number)
+
+            # If in Instant Mode and student already picked an option, lock it and reveal answer
+            if instant_mode and already_chosen is not None:
+                st.radio(
+                    f"Q{idx} options",
+                    options=q.options,
+                    index=q.options.index(already_chosen),
+                    key=f"locked_{q.question_number}",
+                    disabled=True,
+                    label_visibility="collapsed",
+                )
+                correct_ans = private_key.answers.get(q.question_number, "")
+                if already_chosen.strip() == correct_ans.strip():
+                    st.success(f"✅ **Correct!** Answer: **{correct_ans}**")
+                else:
+                    st.error(f"❌ **Incorrect.** You selected `{already_chosen}` | **Correct Answer: {correct_ans}**")
+            else:
                 choice = st.radio(
                     f"Select option for Q{idx}",
                     options=q.options,
-                    index=None,
-                    key=f"q_{q.question_number}",
+                    index=q.options.index(already_chosen) if already_chosen in q.options else None,
+                    key=f"radio_{q.question_number}",
                     label_visibility="collapsed",
                 )
-                if choice:
-                    user_answers[q.question_number] = choice
-                st.divider()
+                if choice and choice != already_chosen:
+                    st.session_state["user_answers"][q.question_number] = choice
+                    if instant_mode:
+                        st.rerun()
 
-            submitted = st.form_submit_button("Submit Exam", type="primary")
+            st.divider()
 
-        if submitted or remaining == 0:
+        if st.button("Finish & Submit Final Score", type="primary") or remaining == 0:
             private_key = load_private_key(st.session_state["quiz_id"])
-            score, total, breakdown = grade_submission(user_answers, private_key, questions)
+            score, total, breakdown = grade_submission(
+                st.session_state["user_answers"], private_key, questions
+            )
             log_student_result(
                 st.session_state["student_name"],
                 st.session_state["student_id"],
@@ -107,14 +138,24 @@ def render_student_portal():
             st.session_state["final_score"] = (score, total, breakdown)
             st.rerun()
 
-    # Step 3: Post-Submission Scorecard
+    # Step 3: Post-Submission Scorecard & Inline Review
     else:
         score, total, breakdown = st.session_state["final_score"]
-        st.success(f"🎉 Exam Submitted! You scored **{score} / {total}** ({round((score/total)*100, 1)}%)")
-        st.subheader("Answer Key & Performance Review")
-        st.dataframe(pd.DataFrame(breakdown), use_container_width=True)
+        st.success(
+            f"🎉 Exam Submitted! You scored **{score} / {total}** ({round((score/total)*100, 1)}%)"
+        )
+
+        st.subheader("Question-by-Question Answer Review")
+        for idx, item in enumerate(breakdown, start=1):
+            st.markdown(f"**Q{idx}. [{item['Section']}] {item['Question']}**")
+            st.write(f"Your Answer: **{item['Your Answer']}**")
+            if "✅" in item["Status"]:
+                st.success(f"✅ Correct! Answer: **{item['Correct Answer']}**")
+            else:
+                st.error(f"❌ Incorrect. Correct Answer: **{item['Correct Answer']}**")
+            st.divider()
 
         if st.button("Take Another Test"):
-            for key in ["exam_started", "exam_submitted", "exam_questions", "final_score"]:
+            for key in ["exam_started", "exam_submitted", "exam_questions", "final_score", "user_answers"]:
                 st.session_state.pop(key, None)
             st.rerun()
