@@ -4,15 +4,20 @@ from app.core.llm_parser import parse_pdf_chunks
 from app.core.pdf_extractor import extract_overlapping_chunks
 from app.core.security import verify_admin_password
 from app.services.db_service import get_all_results
-from app.services.storage_service import save_parsed_quiz
-
+from app.services.storage_service import (
+    fetch_repo_pdf_bytes,
+    list_repo_pdfs,
+    load_allowed_rolls,
+    save_allowed_rolls,
+    save_parsed_quiz,
+)
 
 def render_admin_portal():
-    st.header("🔐 Admin Portal — PDF Exam Generator")
+    st.header("🔐 Admin Portal")
 
     if not st.session_state.get("admin_authenticated"):
         pwd = st.text_input("Enter Admin Password", type="password")
-        if st.button("Login"):
+        if st.button("Login", type="primary"):
             if verify_admin_password(pwd):
                 st.session_state["admin_authenticated"] = True
                 st.rerun()
@@ -20,20 +25,52 @@ def render_admin_portal():
                 st.error("Invalid password.")
         return
 
-    tab_upload, tab_results = st.tabs([
-        "📤 Upload & Publish PDF",
+    tab_publish, tab_students, tab_results = st.tabs([
+        "📤 Publish Exam (Repo PDF / Upload)",
+        "👥 Manage Allowed Roll Numbers",
         "📊 Student Results",
     ])
 
-    with tab_upload:
-        uploaded_file = st.file_uploader("Upload Question Bank PDF (Any Format)", type=["pdf"])
-        quiz_title = st.text_input("Exam Title", placeholder="e.g., NCC & NSS Mock Test 2026")
+    # --- TAB 1: PUBLISH EXAM ---
+    with tab_publish:
+        source_mode = st.radio(
+            "Select PDF Source",
+            ["Select PDF already in GitHub Repo", "Upload New PDF from Computer"],
+            horizontal=True,
+        )
+
+        pdf_bytes = None
+        default_title = ""
+
+        if source_mode == "Select PDF already in GitHub Repo":
+            repo_pdfs = list_repo_pdfs()
+            if not repo_pdfs:
+                st.warning("No PDF files found in your GitHub repository yet.")
+            else:
+                pdf_map = {item["path"]: item["sha"] for item in repo_pdfs}
+                selected_path = st.selectbox("Choose PDF from GitHub Repo", list(pdf_map.keys()))
+                default_title = selected_path.split("/")[-1].replace(".pdf", "").replace(".PDF", "")
+                if st.button("Load Selected Repo PDF"):
+                    with st.spinner("Fetching PDF from GitHub..."):
+                        st.session_state["loaded_pdf_bytes"] = fetch_repo_pdf_bytes(pdf_map[selected_path])
+                        st.session_state["loaded_pdf_name"] = default_title
+                        st.success(f"Loaded `{selected_path}` from GitHub!")
+
+            pdf_bytes = st.session_state.get("loaded_pdf_bytes")
+            default_title = st.session_state.get("loaded_pdf_name", default_title)
+        else:
+            uploaded_file = st.file_uploader("Upload Question Bank PDF", type=["pdf"])
+            if uploaded_file:
+                pdf_bytes = uploaded_file.read()
+                default_title = uploaded_file.name.replace(".pdf", "").replace(".PDF", "")
+
+        quiz_title = st.text_input("Exam Title", value=default_title, placeholder="e.g., NCC & NSS 200 MCQs")
         time_limit = st.number_input("Time Limit (Minutes)", min_value=5, max_value=240, value=67)
 
-        if uploaded_file and quiz_title:
+        if pdf_bytes and quiz_title:
             if st.button("Extract & Parse Questions", type="primary"):
                 progress_bar = st.progress(0, text="Reading PDF pages...")
-                chunks = extract_overlapping_chunks(uploaded_file.read())
+                chunks = extract_overlapping_chunks(pdf_bytes)
 
                 def update_progress(current, total):
                     progress_bar.progress(current / total, text=f"Parsing batch {current} of {total}...")
@@ -64,14 +101,34 @@ def render_admin_portal():
             if st.button("✅ Publish Exam (Hide Answers from Students)", type="primary"):
                 quiz_id = save_parsed_quiz(quiz_title, int(time_limit), items)
                 del st.session_state["preview_items"]
-                st.success(f"Exam published! Quiz ID: `{quiz_id}`. Answers are now locked on the server.")
+                st.success(f"Exam published permanently! Quiz ID: `{quiz_id}`.")
 
+    # --- TAB 2: MANAGE ALLOWED ROLL NUMBERS ---
+    with tab_students:
+        st.subheader("Authorized Student Roll Numbers")
+        st.caption("Only students whose Roll Number / Cadet ID is listed here will be allowed to take exams.")
+
+        current_rolls = load_allowed_rolls()
+        rolls_text = st.text_area(
+            "Enter Roll Numbers (one per line or separated by commas)",
+            value="\n".join(current_rolls),
+            height=220,
+            placeholder="NCC202601\nNCC202602\nNSS202601",
+        )
+
+        if st.button("💾 Save Authorized Roll Numbers", type="primary"):
+            raw_list = rolls_text.replace(",", "\n").splitlines()
+            save_allowed_rolls(raw_list)
+            updated_rolls = load_allowed_rolls()
+            st.success(f"Saved {len(updated_rolls)} authorized Roll Numbers permanently!")
+
+    # --- TAB 3: STUDENT RESULTS ---
     with tab_results:
         df = get_all_results()
         st.dataframe(df, use_container_width=True)
         if not df.empty:
             st.download_button(
-                "Download Gradebook CSV",
+                "📥 Download Gradebook CSV",
                 data=df.to_csv(index=False),
                 file_name="gradebook_results.csv",
                 mime="text/csv",
