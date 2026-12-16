@@ -14,9 +14,8 @@ from app.services.storage_service import (
 )
 
 def render_admin_portal():
-    st.header("🔐 Admin Portal")
-
     if not st.session_state.get("admin_authenticated"):
+        st.header("🔐 Admin Portal")
         pwd = st.text_input("Enter Admin Password", type="password")
         if st.button("Login", type="primary"):
             if verify_admin_password(pwd):
@@ -25,6 +24,17 @@ def render_admin_portal():
             else:
                 st.error("Invalid password.")
         return
+
+    # Header with Logout Button
+    head_col1, head_col2 = st.columns([5, 1])
+    with head_col1:
+        st.header("🔐 Admin Portal")
+    with head_col2:
+        st.write("")
+        if st.button("🚪 Logout", type="secondary", use_container_width=True):
+            for key in ["admin_authenticated", "preview_items", "loaded_pdf_bytes", "loaded_pdf_name"]:
+                st.session_state.pop(key, None)
+            st.rerun()
 
     tab_publish, tab_students, tab_results = st.tabs([
         "📤 Publish Exam (Repo PDF / Upload)",
