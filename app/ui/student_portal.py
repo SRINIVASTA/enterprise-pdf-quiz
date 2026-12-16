@@ -1,5 +1,7 @@
+from datetime import datetime
 import math
 import time
+from zoneinfo import ZoneInfo
 import streamlit as st
 from app.core.quiz_engine import filter_questions, grade_submission
 from app.services.db_service import log_student_result
@@ -9,6 +11,8 @@ from app.services.storage_service import (
     load_private_key,
     load_public_quiz,
 )
+
+IST = ZoneInfo("Asia/Kolkata")
 
 def render_student_portal():
     st.header("📝 Online Examination Portal")
@@ -116,6 +120,7 @@ def render_student_portal():
             st.session_state["exam_questions"] = exam_questions
             st.session_state["user_answers"] = {}
             st.session_state["start_time"] = time.time()
+            st.session_state["test_given_time"] = datetime.now(IST).strftime("%Y-%m-%d %I:%M:%S %p")
             st.session_state["time_limit_sec"] = public_quiz.time_limit_minutes * 60
             st.rerun()
         return
@@ -138,9 +143,9 @@ def render_student_portal():
 
         st.warning(
             f"⏳ Time: **{mins:02d}:{secs:02d}** | "
+            f"Started: **{st.session_state['test_given_time']}** | "
             f"Candidate: **{st.session_state['student_id']} — {st.session_state['student_name']}** | "
-            f"Questions **{start_idx + 1}–{end_idx}** of **{total_q}** | "
-            f"Answered: **{len(st.session_state['user_answers'])}/{total_q}**"
+            f"Questions **{start_idx + 1}–{end_idx}** of **{total_q}**"
         )
         st.progress(end_idx / total_q)
 
@@ -214,28 +219,36 @@ def render_student_portal():
                 st.session_state["force_submit"] = True
 
         if st.session_state.get("force_submit") or remaining == 0:
+            test_over_time = datetime.now(IST).strftime("%Y-%m-%d %I:%M:%S %p")
+            taken_mins, taken_secs = divmod(elapsed, 60)
+            time_taken_str = f"{taken_mins}m {taken_secs}s"
+
             private_key = load_private_key(st.session_state["quiz_id"])
             score, total, breakdown = grade_submission(
                 st.session_state["user_answers"], private_key, questions
             )
             log_student_result(
-                st.session_state["student_name"],
-                st.session_state["student_id"],
-                st.session_state["quiz_title"],
-                score,
-                total,
+                student_name=st.session_state["student_name"],
+                student_id=st.session_state["student_id"],
+                quiz_title=st.session_state["quiz_title"],
+                score=score,
+                total=total,
+                test_given_time=st.session_state["test_given_time"],
+                test_over_time=test_over_time,
+                time_taken=time_taken_str,
             )
             st.session_state["exam_submitted"] = True
             st.session_state["force_submit"] = False
-            st.session_state["final_score"] = (score, total, breakdown)
+            st.session_state["final_score"] = (score, total, breakdown, test_over_time, time_taken_str)
             st.rerun()
 
     # Step 4: Post-Submission Scorecard & Inline Review
     else:
-        score, total, breakdown = st.session_state["final_score"]
+        score, total, breakdown, test_over_time, time_taken_str = st.session_state["final_score"]
         st.success(
             f"🎉 Exam Submitted! **{st.session_state['student_id']} — {st.session_state['student_name']}** "
-            f"scored **{score} / {total}** ({round((score / total) * 100, 1)}%)"
+            f"scored **{score} / {total}** ({round((score / total) * 100, 1)}%) | "
+            f"Started: **{st.session_state['test_given_time']}** | Over: **{test_over_time}** ({time_taken_str})"
         )
 
         st.subheader("Question-by-Question Answer Review")
@@ -261,6 +274,7 @@ def render_student_portal():
                 "user_answers",
                 "current_page",
                 "force_submit",
+                "test_given_time",
             ]:
                 st.session_state.pop(key, None)
             st.rerun()
